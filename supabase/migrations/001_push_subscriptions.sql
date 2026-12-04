@@ -12,7 +12,7 @@ create table if not exists public.push_subscriptions (
 
 create index if not exists idx_push_subscriptions_endpoint on public.push_subscriptions (endpoint);
 
-alter table public.push_subscriptions enable row level security (rls);
+alter table public.push_subscriptions enable row level security;
 
 create policy "Apenas service role"
   on public.push_subscriptions

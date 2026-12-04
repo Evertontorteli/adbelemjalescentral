@@ -10,7 +10,8 @@ function WhatsAppIcon({ className }) {
   );
 }
 import { GOOGLE_CALENDAR_API_KEY as API_KEY, GOOGLE_CALENDAR_ID as CALENDAR_ID } from '../config/calendar.js';
-import { isPushConfigured, VAPID_PUBLIC_KEY } from '../config/push.js';
+import { useNotificacoes } from '../utils/push.js';
+import { ConviteNotificacoes } from '../components/eventos/ConviteNotificacoes.jsx';
 import { getEventImageUrl, formatTimeRange, isSameDay } from '../utils/eventos.js';
 
 function formatEventDateLong(dateStr) {
@@ -352,6 +353,52 @@ function WeeklySeriesCard({ group, today }) {
   );
 }
 
+/** Controle fixo dos lembretes na página (ativar, desativar ou explicar por que não dá). */
+function LembretesEventos({ estado, ocupado, erro, ativar, desativar }) {
+  if (estado === 'carregando' || estado === 'indisponivel') return null;
+
+  const texto = {
+    ativo: 'Lembretes ativados: aviso 1 hora antes de cada evento.',
+    inativo: 'Receba um aviso no celular 1 hora antes de cada evento.',
+    bloqueado: 'Notificações bloqueadas neste aparelho. Para receber, libere nas configurações do navegador.',
+    'instalar-ios': 'No iPhone, instale o app (Compartilhar → Adicionar à Tela de Início) para receber avisos.',
+  }[estado];
+
+  return (
+    <div className="mb-6 flex items-center gap-3 rounded-2xl border border-[#e5e7eb]/80 bg-[#f9fafb] p-3">
+      {estado === 'ativo' ? (
+        <Bell className="h-5 w-5 shrink-0 text-[#374151]" aria-hidden />
+      ) : (
+        <BellOff className="h-5 w-5 shrink-0 text-[#6b7280]" aria-hidden />
+      )}
+      <div className="min-w-0 flex-1">
+        <p className="text-sm text-[#374151]">{texto}</p>
+        {erro && <p className="mt-1 text-sm text-amber-700" role="alert">{erro}</p>}
+      </div>
+      {estado === 'ativo' && (
+        <button
+          type="button"
+          onClick={desativar}
+          disabled={ocupado}
+          className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-[#6b7280]/30 bg-white px-3 text-sm font-medium text-[#374151] transition-colors hover:bg-gray-50"
+        >
+          {ocupado ? 'Desativando…' : 'Desativar'}
+        </button>
+      )}
+      {estado === 'inativo' && (
+        <button
+          type="button"
+          onClick={ativar}
+          disabled={ocupado}
+          className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[#374151] px-4 text-sm font-medium text-white transition-colors hover:bg-[#4b5563] disabled:opacity-70"
+        >
+          {ocupado ? 'Ativando…' : 'Ativar'}
+        </button>
+      )}
+    </div>
+  );
+}
+
 export default function Eventos() {
   const now = new Date();
   const [searchParams] = useSearchParams();
@@ -367,11 +414,7 @@ export default function Eventos() {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [pushSupported, setPushSupported] = useState(false);
-  const [pushSubscribed, setPushSubscribed] = useState(false);
-  const [pushLoading, setPushLoading] = useState(false);
-  const [pushError, setPushError] = useState(null);
-  const [swReg, setSwReg] = useState(null);
+  const notificacoes = useNotificacoes();
 
   const fetchEvents = useCallback(async () => {
     setLoading(true);
@@ -433,74 +476,6 @@ export default function Eventos() {
   useEffect(() => {
     fetchEvents();
   }, [fetchEvents]);
-
-  useEffect(() => {
-    if (!isPushConfigured || typeof window === 'undefined' || !('serviceWorker' in navigator) || !('PushManager' in window)) return;
-    setPushSupported(true);
-    navigator.serviceWorker.register(new URL('../sw.js', import.meta.url)).then((reg) => {
-      setSwReg(reg);
-      reg.pushManager.getSubscription().then((sub) => setPushSubscribed(!!sub));
-    }).catch(() => setPushSupported(false));
-  }, []);
-
-  const urlBase = typeof window !== 'undefined' ? window.location.origin : '';
-
-  const handlePushSubscribe = async () => {
-    if (!swReg || !VAPID_PUBLIC_KEY || pushSubscribed) return;
-    setPushError(null);
-    setPushLoading(true);
-    try {
-      const permission = await Notification.requestPermission();
-      if (permission !== 'granted') {
-        setPushError('Notificações foram bloqueadas.');
-        setPushLoading(false);
-        return;
-      }
-      const key = VAPID_PUBLIC_KEY.replace(/-/g, '+').replace(/_/g, '/');
-      const keyBytes = Uint8Array.from(atob(key), (c) => c.charCodeAt(0));
-      const sub = await swReg.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: keyBytes,
-      });
-      const res = await fetch(`${urlBase}/api/push-subscribe`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ subscription: sub.toJSON() }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setPushError(data.error || 'Erro ao ativar lembretes.');
-        return;
-      }
-      setPushSubscribed(true);
-    } catch (err) {
-      setPushError(err instanceof Error ? err.message : 'Erro ao ativar.');
-    } finally {
-      setPushLoading(false);
-    }
-  };
-
-  const handlePushUnsubscribe = async () => {
-    if (!swReg || !pushSubscribed) return;
-    setPushError(null);
-    setPushLoading(true);
-    try {
-      const sub = await swReg.pushManager.getSubscription();
-      if (sub) {
-        await fetch(`${urlBase}/api/push-unsubscribe`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ subscription: sub.toJSON() }),
-        });
-        await sub.unsubscribe();
-      }
-      setPushSubscribed(false);
-    } catch (err) {
-      setPushError(err instanceof Error ? err.message : 'Erro ao desativar.');
-    } finally {
-      setPushLoading(false);
-    }
-  };
 
   const years = Array.from({ length: 5 }, (_, i) => now.getFullYear() - 2 + i);
   const eventIdFromUrl = searchParams.get('e');
@@ -580,39 +555,7 @@ export default function Eventos() {
           )}
         </nav>
 
-        {isPushConfigured && pushSupported && (
-          <div className="mb-6 flex items-center gap-3 rounded-2xl border border-[#e5e7eb]/80 bg-[#f9fafb] p-3">
-            <Bell className="h-5 w-5 shrink-0 text-[#374151]" aria-hidden />
-            <div className="min-w-0 flex-1">
-              <p className="text-sm text-[#374151]">Lembrete no celular 1 hora antes de cada evento</p>
-              {pushError && (
-                <p className="mt-1 text-sm text-amber-600" role="alert">{pushError}</p>
-              )}
-            </div>
-            {pushSubscribed ? (
-              <button
-                type="button"
-                onClick={handlePushUnsubscribe}
-                disabled={pushLoading}
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-[#6b7280]/30 bg-white px-3 text-sm font-medium text-[#374151] transition-colors hover:bg-gray-50"
-                aria-label="Desativar lembretes"
-              >
-                <BellOff className="h-4 w-4" />
-                {pushLoading ? 'Desativando…' : 'Desativar'}
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handlePushSubscribe}
-                disabled={pushLoading}
-                className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[#374151] px-4 text-sm font-medium text-white transition-colors hover:bg-[#4b5563] disabled:opacity-70"
-                aria-label="Ativar lembretes 1 hora antes"
-              >
-                {pushLoading ? 'Ativando…' : 'Ativar'}
-              </button>
-            )}
-          </div>
-        )}
+        <LembretesEventos {...notificacoes} />
 
         {loading && (
           <div className="flex flex-col items-center justify-center gap-3 py-12">
@@ -660,6 +603,7 @@ export default function Eventos() {
           </section>
         )}
       </div>
+      <ConviteNotificacoes {...notificacoes} />
     </div>
   );
 }

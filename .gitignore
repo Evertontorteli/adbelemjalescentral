@@ -16,3 +16,9 @@ Import.env
 .DS_Store
 ._*
 *.log
+
+# Vercel (pasta local de ligação ao projeto)
+.vercel
+.env*
+.env.notificacoes
+configurar-notificacoes.sh

@@ -37,7 +37,7 @@ create table if not exists public.push_subscriptions (
 create index if not exists idx_push_subscriptions_endpoint on public.push_subscriptions (endpoint);
 
 -- Permite que apenas o backend (com service_role) acesse; anon não precisa de acesso direto
-alter table public.push_subscriptions enable row level security (rls);
+alter table public.push_subscriptions enable row level security;
 
 -- Política: nenhum acesso via anon (nossa API usa service_role)
 create policy "Apenas service role"
