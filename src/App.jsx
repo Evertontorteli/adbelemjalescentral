@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { useEffect, useLayoutEffect, useRef } from 'react';
+import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 import { injectSpeedInsights } from '@vercel/speed-insights';
 import { inject as injectAnalytics, pageview } from '@vercel/analytics';
 import { Navigation } from './components/Navigation.jsx';
@@ -10,6 +10,18 @@ import EventosPage from './pages/Eventos.jsx';
 import IgrejaPage from './pages/Igreja.jsx';
 import DoacaoPage from './pages/Doacao.jsx';
 import DepartamentosPage from './pages/Departamentos.jsx';
+
+/** Página nova abre no topo; no "voltar" o navegador cuida da posição. */
+function AbrirNoTopo() {
+  const { pathname } = useLocation();
+  const tipo = useNavigationType();
+
+  useLayoutEffect(() => {
+    if (tipo !== 'POP') window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname]);
+
+  return null;
+}
 
 function SpeedInsightsRouter() {
   const location = useLocation();
@@ -60,6 +72,7 @@ export default function App() {
     <BrowserRouter>
       <Splash />
       <AvisoPaisagem />
+      <AbrirNoTopo />
       <Navigation />
       <Routes>
         <Route path="/" element={<Inicio />} />

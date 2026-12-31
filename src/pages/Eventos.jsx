@@ -237,7 +237,7 @@ function EventImage({ imageUrl, className, fallback = null }) {
   );
 }
 
-const CARD_CLASS = 'oui-bloco flex scroll-mt-20 flex-col overflow-hidden';
+const CARD_CLASS = 'oui-bloco flex scroll-mt-24 flex-col overflow-hidden';
 
 /** Rodapé igual em todos os cartões: "Como chegar" à esquerda, WhatsApp à direita. */
 function CardFooter({ event }) {
@@ -338,7 +338,7 @@ function WeeklySeriesCard({ group, today }) {
                 <li
                   key={event.id}
                   data-event-id={event.id || undefined}
-                  className={`scroll-mt-6 rounded-full px-3 py-1.5 text-sm font-semibold ${
+                  className={`scroll-mt-24 rounded-full px-3 py-1.5 text-sm font-semibold ${
                     isToday ? 'bg-[var(--oui-destaque)] text-white' : 'bg-[#f1f1f4] text-[var(--oui-texto)]'
                   }`}
                 >

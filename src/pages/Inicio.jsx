@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { HandHeart, Heart, History, Users, MapPin, Instagram, Facebook, ChevronRight } from 'lucide-react';
 import { Footer } from '../components/Footer.jsx';
-import { CabecalhoInicio } from '../components/inicio/CabecalhoInicio.jsx';
+import { CabecalhoApp } from '../components/ui/CabecalhoApp.jsx';
 import { IconeColorido } from '../components/ui/IconeColorido.jsx';
 import { ProximosEventos } from '../components/inicio/ProximosEventos.jsx';
 import { Pastor } from '../components/Pastor.jsx';
@@ -89,7 +89,7 @@ function RedesSociais() {
 export function Inicio() {
   return (
     <div className="oui-pagina">
-      <CabecalhoInicio />
+      <CabecalhoApp tituloPrincipal />
       <div className="mx-auto flex max-w-3xl flex-col gap-7 pb-8">
         <Atalhos />
         <ProximosEventos />

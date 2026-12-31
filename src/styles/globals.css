@@ -283,7 +283,7 @@ typebot-bubble::part(button) {
 
    Escala de texto (usar só estes tamanhos):
    - text-[2rem]  32px  título da página
-   - text-xl      20px  nome da igreja no topo do Início
+   - text-xl      20px  nome da igreja no topo
    - text-lg      18px  título de seção
    - text-base    16px  leitura, nome dos itens e botões
    - text-sm      14px  informação de apoio
@@ -382,9 +382,9 @@ typebot-bubble::part(button) {
   .oui-botao-principal:hover { background: var(--oui-destaque-escuro); }
   .oui-botao-secundario { background: #e9e9ee; color: var(--oui-texto); }
   .oui-botao-secundario:hover { background: #e1e1e7; }
-  /* Topo preso do Início: sólido atrás do texto e transparente embaixo */
+  /* Topo preso das páginas: sólido atrás do texto e transparente embaixo */
   .oui-topo-degrade {
-    background: linear-gradient(to bottom, var(--oui-fundo) 0%, var(--oui-fundo) 62%, rgba(243, 243, 246, 0) 100%);
+    background: linear-gradient(to bottom, var(--oui-fundo) 0%, var(--oui-fundo) 72%, rgba(243, 243, 246, 0) 100%);
   }
   /* Superfície com desfoque (barras) */
   .oui-vidro {
