@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
-import { HandHeart, Heart, History, Users, MapPin, Instagram, Facebook, ChevronRight } from 'lucide-react';
+import { HandHeart, Heart, History, Users, Instagram, Facebook, ChevronRight } from 'lucide-react';
 import { Footer } from '../components/Footer.jsx';
 import { CabecalhoApp } from '../components/ui/CabecalhoApp.jsx';
 import { IconeColorido } from '../components/ui/IconeColorido.jsx';
 import { TemaDoAno } from '../components/inicio/TemaDoAno.jsx';
+import { OndeEstamos } from '../components/inicio/OndeEstamos.jsx';
 import { ProximosEventos } from '../components/inicio/ProximosEventos.jsx';
 import { Pastor } from '../components/Pastor.jsx';
-import { ENDERECO, MAPS_URL, ORACAO_URL, INSTAGRAM_URL, FACEBOOK_URL } from '../config/contato.js';
+import { ORACAO_URL, INSTAGRAM_URL, FACEBOOK_URL } from '../config/contato.js';
 
 const ATALHOS = [
   { label: 'Pedido de oração', href: ORACAO_URL, Icon: HandHeart, cor: 'roxo', externo: true },
@@ -40,30 +41,6 @@ function Atalhos() {
         );
       })}
     </nav>
-  );
-}
-
-function OndeEstamos() {
-  return (
-    <section aria-labelledby="onde-estamos">
-      <h2 id="onde-estamos" className="oui-subtitulo px-9">Onde estamos</h2>
-      <div className="oui-bloco mx-4 p-5">
-        <div className="flex items-center gap-3">
-          <IconeColorido Icon={MapPin} cor="verde" tamanho="grande" />
-          <div className="min-w-0">
-            <p className="text-base font-semibold leading-snug">Templo Central</p>
-            <address className="mt-0.5 not-italic text-sm leading-normal text-[var(--oui-texto-2)]">
-              <span className="block">{ENDERECO.rua.replace(/^Avenida /, 'Av. ')}</span>
-              <span className="block">{ENDERECO.bairro} · {ENDERECO.cidade}</span>
-              <span className="block">{ENDERECO.referencia}</span>
-            </address>
-          </div>
-        </div>
-        <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="oui-botao oui-botao-principal mt-4 w-full">
-          Como chegar
-        </a>
-      </div>
-    </section>
   );
 }
 
