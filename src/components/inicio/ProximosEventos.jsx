@@ -113,7 +113,7 @@ export function ProximosEventos() {
                       <span className="mt-1 text-2xl font-bold leading-none">{d.getDate()}</span>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="line-clamp-3 text-base font-semibold leading-snug">{event.summary?.trim() || 'Evento'}</p>
+                      <p className="line-clamp-2 text-base font-semibold leading-snug">{event.summary?.trim() || 'Evento'}</p>
                       <p className="text-sm text-[var(--oui-texto-2)]">
                         <span className="sr-only">{d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}, </span>
                         {timeLabel || 'Dia todo'}
