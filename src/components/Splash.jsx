@@ -78,7 +78,7 @@ export function Splash() {
         </g>
       </svg>
       <p className="splash-texto mt-3 text-sm font-semibold uppercase tracking-[0.2em] text-[var(--oui-texto)]">
-        Lugar de cura e recomeços
+        Sob o cuidado de Deus
       </p>
       <p className="splash-texto mt-2 max-w-xs text-sm text-[var(--oui-texto-2)]">
         Uma igreja de portas abertas para sua família.
