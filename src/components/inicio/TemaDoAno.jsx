@@ -85,7 +85,7 @@ export function TemaDoAno() {
         <h3 className="text-xs font-semibold text-[var(--oui-destaque-escuro)]">
           Versículo do dia{versiculo.ocasiao && ` · ${versiculo.ocasiao}`}
         </h3>
-        <blockquote className="mt-1 text-pretty text-sm font-medium leading-relaxed">“{versiculo.texto}”</blockquote>
+        <blockquote className="mt-1 text-pretty text-sm leading-relaxed">“{versiculo.texto}”</blockquote>
         <p className="mt-1 text-xs font-semibold text-[var(--oui-texto-2)]">{versiculo.referencia}</p>
       </div>
       <button
