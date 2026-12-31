@@ -14,6 +14,7 @@ import { CabecalhoGrande } from '../components/ui/CabecalhoGrande.jsx';
 import { IconeColorido } from '../components/ui/IconeColorido.jsx';
 import { useNotificacoes } from '../utils/push.js';
 import { ConviteNotificacoes } from '../components/eventos/ConviteNotificacoes.jsx';
+import { CapaEvento } from '../components/eventos/CapaEvento.jsx';
 import { getEventImageUrl, formatTimeRange, isSameDay } from '../utils/eventos.js';
 
 function formatEventDateLong(dateStr) {
@@ -248,7 +249,11 @@ function SpecialEventCard({ event, today }) {
       data-event-id={event.id || undefined}
       className={CARD_CLASS}
     >
-      <EventImage imageUrl={getEventImageUrl(event)} className="aspect-[16/9] w-full" />
+      <EventImage
+        imageUrl={getEventImageUrl(event)}
+        className="aspect-[16/9] w-full"
+        fallback={<CapaEvento nome={event.summary} semente={event.id} className="aspect-[16/9] w-full" />}
+      />
       <div className="flex items-center gap-4 px-5 pt-5">
         <div
           className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-[1.1rem] ${
