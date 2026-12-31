@@ -32,6 +32,9 @@ export function ProximosEventos() {
           const more = await fetchMonthEvents(next.getMonth(), next.getFullYear(), controller.signal);
           items = items.concat(more);
         }
+        // Um evento que atravessa a virada do mês pode vir nas duas buscas.
+        const vistos = new Set();
+        items = items.filter((e) => !vistos.has(e.id) && vistos.add(e.id));
         setEvents(items.slice(0, QUANTIDADE));
       } catch (err) {
         if (err?.name !== 'AbortError') setError(true);
