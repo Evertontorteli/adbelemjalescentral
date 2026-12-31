@@ -40,8 +40,8 @@ function Paisagem() {
 }
 
 /** Abre as opções do aparelho (WhatsApp, Instagram, Facebook...); sem esse recurso, abre o WhatsApp. */
-async function compartilhar({ texto, referencia }) {
-  const text = `*Versículo do dia*\n“${texto}”\n${referencia}\n\nAD Belém Jales · ${TEMA.titulo}\n${SITE_URL}`;
+async function compartilhar({ texto, referencia, ocasiao }) {
+  const text = `*Versículo do dia${ocasiao ? ` · ${ocasiao}` : ''}*\n“${texto}”\n${referencia}\n\nAD Belém Jales · ${TEMA.titulo}\n${SITE_URL}`;
   if (navigator.share) {
     try {
       await navigator.share({ text: text.replaceAll('*', '') });
@@ -82,7 +82,9 @@ export function TemaDoAno() {
         </div>
       </div>
       <div className="p-5">
-        <h3 className="text-xs font-semibold text-[var(--oui-destaque-escuro)]">Versículo do dia</h3>
+        <h3 className="text-xs font-semibold text-[var(--oui-destaque-escuro)]">
+          Versículo do dia{versiculo.ocasiao && ` · ${versiculo.ocasiao}`}
+        </h3>
         <blockquote className="mt-1.5 text-pretty text-base leading-relaxed">“{versiculo.texto}”</blockquote>
         <p className="mt-1.5 text-sm font-semibold text-[var(--oui-texto-2)]">{versiculo.referencia}</p>
       </div>
