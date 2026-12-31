@@ -3,6 +3,7 @@ import { HandHeart, Heart, History, Users, MapPin, Instagram, Facebook, ChevronR
 import { Footer } from '../components/Footer.jsx';
 import { CabecalhoApp } from '../components/ui/CabecalhoApp.jsx';
 import { IconeColorido } from '../components/ui/IconeColorido.jsx';
+import { TemaDoAno } from '../components/inicio/TemaDoAno.jsx';
 import { ProximosEventos } from '../components/inicio/ProximosEventos.jsx';
 import { Pastor } from '../components/Pastor.jsx';
 import { ENDERECO, MAPS_URL, ORACAO_URL, INSTAGRAM_URL, FACEBOOK_URL } from '../config/contato.js';
@@ -91,6 +92,7 @@ export function Inicio() {
     <div className="oui-pagina">
       <CabecalhoApp tituloPrincipal />
       <div className="mx-auto flex max-w-3xl flex-col gap-7 pb-8">
+        <TemaDoAno />
         <Atalhos />
         <ProximosEventos />
         <Pastor />
