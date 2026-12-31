@@ -29,23 +29,19 @@ function isActive(pathname, to) {
   return pathname === to || pathname.startsWith(to + '/');
 }
 
-/** Item da barra inferior: o ativo ganha uma pílula atrás do ícone, como no One UI. */
+/** Item da barra inferior: o ativo ganha uma pílula atrás do ícone e do texto, como no One UI. */
 function ItemBarra({ Icon, label, active, ...props }) {
   const Comp = props.to ? Link : 'button';
   return (
     <Comp
       {...props}
       aria-current={active && props.to ? 'page' : undefined}
-      className="flex min-h-14 flex-1 touch-manipulation flex-col items-center justify-center gap-0.5"
+      className={`flex min-h-14 flex-1 touch-manipulation flex-col items-center justify-center gap-1 rounded-full transition-colors duration-200 ${
+        active ? 'bg-[var(--oui-destaque-claro)] text-[var(--oui-destaque-escuro)]' : 'text-[#3c3c43] active:bg-black/5'
+      }`}
     >
-      <span
-        className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-200 ${
-          active ? 'bg-[var(--oui-destaque-claro)] text-[var(--oui-destaque)]' : 'text-[#3c3c43]'
-        }`}
-      >
-        <Icon className="h-[22px] w-[22px]" strokeWidth={active ? 2.3 : 1.9} aria-hidden />
-      </span>
-      <span className={`text-xs leading-tight ${active ? 'font-semibold text-[var(--oui-destaque)]' : 'font-medium text-[#5f6368]'}`}>
+      <Icon className="h-[22px] w-[22px]" strokeWidth={active ? 2.3 : 1.9} aria-hidden />
+      <span className={`text-xs leading-tight ${active ? 'font-semibold' : 'font-medium text-[#5f6368]'}`}>
         {label}
       </span>
     </Comp>
