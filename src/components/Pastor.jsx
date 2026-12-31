@@ -13,11 +13,11 @@ export function Pastor() {
   const [aberto, setAberto] = useState(false);
 
   return (
-    <section id="pastor" aria-labelledby="palavra-pastor" className="px-4">
-      <h2 id="palavra-pastor" className="mb-3 text-lg font-semibold text-[#374151]">
+    <section id="pastor" aria-labelledby="palavra-pastor">
+      <h2 id="palavra-pastor" className="oui-subtitulo px-9">
         Palavra do Pastor
       </h2>
-      <div className="rounded-2xl border border-[#e5e7eb]/80 bg-white p-4 shadow-[0_6px_20px_rgba(17,24,39,0.10)]">
+      <div className="oui-bloco mx-4 p-5">
         <div className="flex items-center gap-4">
           <img
             src="/static/pastor-480.jpg"
@@ -25,22 +25,22 @@ export function Pastor() {
             width="64"
             height="64"
             loading="lazy"
-            className="h-16 w-16 shrink-0 rounded-full object-cover object-top bg-[#f3f4f6]"
+            className="h-16 w-16 shrink-0 rounded-full object-cover object-top bg-[#f1f1f4]"
           />
           <div className="min-w-0">
-            <p className="text-base font-bold text-[#374151]">Pr. Claudio Oliveira</p>
+            <p className="text-[16px] font-semibold">Pr. Claudio Oliveira</p>
             <a
               href={INSTAGRAM_PASTOR_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center text-sm text-[#4b5563] underline decoration-[#6b7280]/50 underline-offset-2"
+              className="inline-flex min-h-11 items-center text-[14px] text-[var(--oui-texto-2)]"
             >
               @pc_oliveira1 no Instagram
             </a>
           </div>
         </div>
 
-        <div id="mensagem-pastor" className="mt-3 space-y-3 text-[15px] leading-relaxed text-[#374151]">
+        <div id="mensagem-pastor" className="mt-2 space-y-3 text-[15px] leading-relaxed">
           <p className={aberto ? '' : 'line-clamp-3'}>{PARAGRAFOS[0]}</p>
           {aberto && (
             <>
@@ -55,7 +55,7 @@ export function Pastor() {
           onClick={() => setAberto((v) => !v)}
           aria-expanded={aberto}
           aria-controls="mensagem-pastor"
-          className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[#374151]"
+          className="oui-botao oui-botao-secundario mt-4 w-full"
         >
           {aberto ? 'Mostrar menos' : 'Ler mensagem completa'}
           <ChevronDown className={`h-4 w-4 transition-transform ${aberto ? 'rotate-180' : ''}`} aria-hidden />

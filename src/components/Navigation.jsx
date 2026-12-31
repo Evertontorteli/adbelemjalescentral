@@ -1,57 +1,65 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronUp, Home, Calendar, Heart, Church, Users, X } from 'lucide-react';
-function LogoSmall() {
-  return (
-    <div className="relative size-10 shrink-0 flex items-center justify-center">
-      <img src="/static/LogoBleia.svg" alt="AD Belém Jales" className="block size-full object-contain" />
-    </div>
-  );
-}
+import { Home, Calendar, Heart, Church, Users, LayoutGrid, ChevronRight } from 'lucide-react';
+import { IconeColorido } from './ui/IconeColorido.jsx';
 
 const menuItemsDesktop = [
   { label: 'Início', to: '/' },
   { label: 'Eventos', to: '/eventos' },
   { label: 'Igreja', to: '/igreja' },
   { label: 'Doação', to: '/doacao' },
-  { label: 'Departamentos', to: '/departamentos' }
+  { label: 'Departamentos', to: '/departamentos' },
 ];
 
 const menuItemsMobileMain = [
   { label: 'Início', to: '/', Icon: Home },
   { label: 'Eventos', to: '/eventos', Icon: Calendar },
-  { label: 'Doação', to: '/doacao', Icon: Heart }
+  { label: 'Doação', to: '/doacao', Icon: Heart },
 ];
 
 const menuItemsMobileMais = [
-  { label: 'Igreja', to: '/igreja', Icon: Church },
-  { label: 'Departamentos', to: '/departamentos', Icon: Users }
+  { label: 'Igreja', descricao: 'Nossa história', to: '/igreja', Icon: Church, cor: 'laranja' },
+  { label: 'Departamentos', descricao: 'Ministérios e como participar', to: '/departamentos', Icon: Users, cor: 'roxo' },
 ];
 
 const DESKTOP_BREAKPOINT_PX = 1024;
 
-function isMobileItemActive(pathname, to) {
+function isActive(pathname, to) {
   if (to === '/') return pathname === '/';
   return pathname === to || pathname.startsWith(to + '/');
+}
+
+/** Item da barra inferior: o ativo ganha uma pílula atrás do ícone, como no One UI. */
+function ItemBarra({ Icon, label, active, ...props }) {
+  const Comp = props.to ? Link : 'button';
+  return (
+    <Comp
+      {...props}
+      aria-current={active && props.to ? 'page' : undefined}
+      className="flex min-h-14 flex-1 touch-manipulation flex-col items-center justify-center gap-0.5"
+    >
+      <span
+        className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-200 ${
+          active ? 'bg-[var(--oui-destaque-claro)] text-[var(--oui-destaque)]' : 'text-[#3c3c43]'
+        }`}
+      >
+        <Icon className="h-[22px] w-[22px]" strokeWidth={active ? 2.3 : 1.9} aria-hidden />
+      </span>
+      <span className={`text-[11px] leading-tight ${active ? 'font-semibold text-[var(--oui-destaque)]' : 'font-medium text-[#5f6368]'}`}>
+        {label}
+      </span>
+    </Comp>
+  );
 }
 
 export function Navigation() {
   const { pathname } = useLocation();
   const [isMaisOpen, setIsMaisOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== 'undefined' && window.innerWidth >= DESKTOP_BREAKPOINT_PX
+  const [isDesktop, setIsDesktop] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth >= DESKTOP_BREAKPOINT_PX
   );
 
-  const isMaisActive = pathname === '/igreja' || pathname === '/departamentos';
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const isMaisActive = menuItemsMobileMais.some((i) => isActive(pathname, i.to));
 
   useEffect(() => {
     const mql = window.matchMedia(`(min-width: ${DESKTOP_BREAKPOINT_PX}px)`);
@@ -61,139 +69,104 @@ export function Navigation() {
     return () => mql.removeEventListener('change', handleChange);
   }, []);
 
-  const handleLinkClick = () => {
-    setIsMaisOpen(false);
-  };
-
-  const headerScrolledClass = isScrolled
-    ? 'bg-white shadow-lg'
-    : 'bg-white/95 backdrop-blur-sm shadow-md';
+  // Fecha a folha com Esc e ao trocar de página
+  useEffect(() => setIsMaisOpen(false), [pathname]);
+  useEffect(() => {
+    if (!isMaisOpen) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setIsMaisOpen(false);
+    window.addEventListener('keydown', onKey);
+    document.body.classList.add('oui-folha-aberta');
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.classList.remove('oui-folha-aberta');
+    };
+  }, [isMaisOpen]);
 
   return (
     <>
       {isDesktop && (
-        <header
-          aria-label="Navegação principal"
-          className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${headerScrolledClass}`}
-        >
-          <nav className="max-w-7xl mx-auto px-4 lg:px-6">
-            <div className="flex items-center justify-between h-20">
-              <Link
-                to="/"
-                className="flex items-center gap-3 hover:opacity-80 transition-opacity group"
-              >
-                <div className="transform group-hover:scale-110 transition-transform duration-300">
-                  <LogoSmall />
-                </div>
-                <span className="text-[#374151] tracking-wide">AD BELÉM JALES</span>
-              </Link>
-              <div className="flex items-center gap-1">
-                {menuItemsDesktop.map((item) => (
+        <header aria-label="Navegação principal" className="oui-vidro fixed inset-x-0 top-0 z-50 border-b border-black/5">
+          <nav className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between px-6">
+            <Link to="/" className="flex items-center gap-3 transition-opacity hover:opacity-80">
+              <img src="/static/LogoBleia.svg" alt="" className="size-10 object-contain" />
+              <span className="text-[17px] font-semibold text-[#1c1c1e]">AD Belém Jales</span>
+            </Link>
+            <div className="flex items-center gap-1 rounded-full bg-white/70 p-1 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+              {menuItemsDesktop.map((item) => {
+                const active = isActive(pathname, item.to);
+                return (
                   <Link
                     key={item.to}
                     to={item.to}
-                    className="px-4 py-2 text-[#374151] hover:text-[#374151] transition-all duration-300 relative group"
+                    aria-current={active ? 'page' : undefined}
+                    className={`rounded-full px-4 py-2 text-[15px] transition-colors ${
+                      active ? 'bg-[var(--oui-destaque)] font-semibold text-white' : 'font-medium text-[#3c3c43] hover:bg-black/5'
+                    }`}
                   >
-                    <span className="relative z-10">{item.label}</span>
-                    <span className="absolute inset-0 bg-[#e5e7eb]/60 rounded-lg scale-0 group-hover:scale-100 transition-transform duration-300" />
+                    {item.label}
                   </Link>
-                ))}
-              </div>
+                );
+              })}
             </div>
           </nav>
         </header>
       )}
 
-      {isMaisOpen && (
-        <div
-          className="fixed inset-0"
-          style={{ zIndex: 99999 }}
-          aria-modal="true"
-          role="dialog"
-          aria-label="Mais opções"
+      {!isDesktop && (
+        <nav
+          aria-label="Navegação principal"
+          className="oui-vidro-claro fixed left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 rounded-full border border-white/60 px-2 py-1.5 shadow-[0_8px_28px_rgba(17,24,39,0.16)]"
+          style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
         >
+          <div className="flex items-stretch">
+            {menuItemsMobileMain.map((item) => (
+              <ItemBarra key={item.to} to={item.to} Icon={item.Icon} label={item.label} active={isActive(pathname, item.to)} />
+            ))}
+            <ItemBarra
+              type="button"
+              Icon={LayoutGrid}
+              label="Mais"
+              active={isMaisActive || isMaisOpen}
+              aria-haspopup="dialog"
+              aria-expanded={isMaisOpen}
+              onClick={() => setIsMaisOpen(true)}
+            />
+          </div>
+        </nav>
+      )}
+
+      {isMaisOpen && (
+        <div className="fixed inset-0 z-[99999]" role="dialog" aria-modal="true" aria-label="Mais opções">
           <button
             type="button"
-            className="absolute inset-0 bg-black/50"
+            className="oui-escurece absolute inset-0 bg-black/40"
             aria-label="Fechar"
             onClick={() => setIsMaisOpen(false)}
           />
           <div
-            className="absolute w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-xl"
-            style={{ left: '50%', top: '50%', transform: 'translate(-50%, -50%)', zIndex: 100000 }}
-            onClick={(e) => e.stopPropagation()}
+            className="oui-folha absolute inset-x-0 bottom-0 rounded-t-[1.75rem] bg-[var(--oui-fundo)] px-3 pt-2"
+            style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
           >
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-xl font-medium text-[#374151]">Mais opções</h2>
-              <button
-                type="button"
-                className="rounded-lg p-2 text-[#374151] hover:bg-[#e5e7eb]/50"
-                aria-label="Fechar"
-                onClick={() => setIsMaisOpen(false)}
-              >
-                <X className="size-5" />
-              </button>
-            </div>
-            <div className="flex flex-col gap-3">
-              {menuItemsMobileMais.map((item) => {
-                const Icon = item.Icon;
-                return (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    onClick={handleLinkClick}
-                    className="flex items-center gap-4 rounded-xl border border-[#e5e7eb] bg-white py-4 px-5 text-[#374151] transition-colors hover:bg-gray-50 active:bg-gray-100"
-                  >
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gray-100">
-                      <Icon className="h-6 w-6 text-[#374151]" />
-                    </div>
-                    <span className="font-medium">{item.label}</span>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {!isDesktop && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-[#e5e7eb] rounded-t-[2rem] shadow-[0_-4px_24px_rgba(0,0,0,0.12)] safe-area-pb pt-3 pb-4 px-3">
-          <div className="flex items-stretch max-w-lg mx-auto">
-            {menuItemsMobileMain.map((item) => {
-              const Icon = item.Icon;
-              const active = isMobileItemActive(pathname, item.to);
-              return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  onClick={handleLinkClick}
-                  className={`flex-1 py-3 px-2 flex flex-col items-center gap-1.5 text-sm transition-colors touch-manipulation ${
-                    active
-                      ? 'font-bold text-[#1f2937] hover:text-[#1f2937] active:bg-[#e5e7eb]/30'
-                      : 'font-medium text-[#374151] hover:text-[#374151] active:bg-[#e5e7eb]/30'
-                  }`}
-                >
-                  <Icon className={`w-5 h-5 shrink-0 ${active ? 'text-[#1f2937]' : ''}`} strokeWidth={active ? 2.5 : 2} />
-                  <span className={active ? 'font-bold' : ''}>{item.label}</span>
+            <div className="mx-auto mb-3 h-1 w-9 rounded-full bg-[#c7c7cc]" aria-hidden />
+            <h2 className="px-3 pb-3 text-[19px] font-semibold text-[var(--oui-texto)]">Mais</h2>
+            <div className="oui-bloco overflow-hidden">
+              {menuItemsMobileMais.map(({ to, label, descricao, Icon, cor }) => (
+                <Link key={to} to={to} className="oui-linha">
+                  <IconeColorido Icon={Icon} cor={cor} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[16px] font-medium">{label}</span>
+                    <span className="block text-[13px] text-[var(--oui-texto-2)]">{descricao}</span>
+                  </span>
+                  <ChevronRight className="h-5 w-5 text-[#aeaeb2]" aria-hidden />
                 </Link>
-              );
-            })}
+              ))}
+            </div>
             <button
               type="button"
-              aria-label="Abrir mais opções"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                setIsMaisOpen(true);
-              }}
-              className={`flex-1 py-3 px-2 flex flex-col items-center gap-1.5 text-sm transition-colors touch-manipulation ${
-                isMaisActive
-                  ? 'font-bold text-[#1f2937] hover:text-[#1f2937] active:bg-[#e5e7eb]/30'
-                  : 'font-medium text-[#374151] hover:text-[#374151] active:bg-[#e5e7eb]/30'
-              }`}
+              onClick={() => setIsMaisOpen(false)}
+              className="oui-botao oui-botao-secundario mt-3 w-full"
             >
-              <ChevronUp className={`w-5 h-5 shrink-0 ${isMaisActive ? 'text-[#1f2937]' : ''}`} strokeWidth={isMaisActive ? 2.5 : 2} />
-              <span className={isMaisActive ? 'font-bold' : ''}>Mais</span>
+              Fechar
             </button>
           </div>
         </div>

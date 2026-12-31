@@ -7,12 +7,12 @@ import { Smartphone } from 'lucide-react';
 export function AvisoPaisagem() {
   return (
     <div
-      className="aviso-paisagem fixed inset-0 flex-col items-center justify-center gap-3 bg-white px-6 text-center"
+      className="aviso-paisagem fixed inset-0 flex-col items-center justify-center gap-3 bg-[var(--oui-fundo)] px-6 text-center"
       style={{ zIndex: 2147483646 }}
     >
-      <Smartphone className="h-12 w-12 text-[#374151]" aria-hidden />
-      <p className="text-lg font-semibold text-[#374151]">Gire o celular</p>
-      <p className="text-sm text-[#4b5563]">O app da AD Belém Jales funciona na posição vertical.</p>
+      <Smartphone className="h-12 w-12 text-[var(--oui-texto)]" aria-hidden />
+      <p className="text-lg font-semibold text-[var(--oui-texto)]">Gire o celular</p>
+      <p className="text-sm text-[var(--oui-texto-2)]">O app da AD Belém Jales funciona na posição vertical.</p>
     </div>
   );
 }

@@ -46,21 +46,21 @@ export function ProximosEventos() {
   const today = new Date();
 
   return (
-    <section aria-labelledby="proximos-eventos" className="px-4">
-      <div className="mb-1 flex items-center justify-between gap-3">
-        <h2 id="proximos-eventos" className="text-lg font-semibold text-[#374151]">
+    <section aria-labelledby="proximos-eventos">
+      <div className="flex items-center justify-between gap-3 pl-9 pr-5">
+        <h2 id="proximos-eventos" className="oui-subtitulo px-0">
           Próximos eventos
         </h2>
-        <Link to="/eventos" className="inline-flex min-h-11 items-center text-sm font-medium text-[#374151] underline underline-offset-2">
+        <Link to="/eventos" className="-mt-2 inline-flex min-h-11 items-center px-2 text-[14px] font-semibold text-[var(--oui-destaque)]">
           Ver todos
         </Link>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-[#e5e7eb]/80 bg-white shadow-[0_6px_20px_rgba(17,24,39,0.10)]">
+      <div className="oui-bloco mx-4 overflow-hidden">
         {events === null && !error && (
           <ul aria-label="Carregando eventos">
             {Array.from({ length: QUANTIDADE }, (_, i) => (
-              <li key={i} className="flex items-center gap-4 border-b border-[#e5e7eb] p-4 last:border-b-0">
+              <li key={i} className="oui-linha">
                 <div className="h-14 w-14 shrink-0 animate-pulse rounded-xl bg-[#f3f4f6]" />
                 <div className="flex-1 space-y-2">
                   <div className="h-4 w-2/3 animate-pulse rounded bg-[#f3f4f6]" />
@@ -72,9 +72,9 @@ export function ProximosEventos() {
         )}
 
         {(error || (events && events.length === 0)) && (
-          <Link to="/eventos" className="flex min-h-11 items-center justify-between gap-3 p-4 text-sm text-[#374151]">
+          <Link to="/eventos" className="oui-linha justify-between text-[15px]">
             {error ? 'Não foi possível carregar agora. Ver programação' : 'Nenhum evento nos próximos dias. Ver programação'}
-            <ChevronRight className="h-5 w-5 shrink-0 text-[#6b7280]" aria-hidden />
+            <ChevronRight className="h-5 w-5 shrink-0 text-[#aeaeb2]" aria-hidden />
           </Link>
         )}
 
@@ -86,14 +86,14 @@ export function ProximosEventos() {
               const isToday = isSameDay(start, today);
               const timeLabel = formatTimeRange(start, event.end?.dateTime || event.end?.date, !!event.start?.date);
               return (
-                <li key={event.id} className="border-b border-[#e5e7eb] last:border-b-0">
+                <li key={event.id} className="oui-linha p-0">
                   <Link
                     to={`/eventos?e=${encodeURIComponent(event.id)}&m=${d.getMonth()}&y=${d.getFullYear()}`}
-                    className="flex items-center gap-4 p-4 transition-colors hover:bg-gray-50 active:bg-gray-100"
+                    className="flex w-full items-center gap-4 px-5 py-3"
                   >
                     <div
-                      className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl ${
-                        isToday ? 'bg-[#374151] text-white' : 'bg-[#f3f4f6] text-[#374151]'
+                      className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-[1.1rem] ${
+                        isToday ? 'bg-[var(--oui-destaque)] text-white' : 'bg-[#f1f1f4] text-[var(--oui-texto)]'
                       }`}
                       aria-hidden
                     >
@@ -103,13 +103,13 @@ export function ProximosEventos() {
                       <span className="mt-1 text-2xl font-bold leading-none">{d.getDate()}</span>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-base font-bold text-[#374151]">{event.summary?.trim() || 'Evento'}</p>
-                      <p className="text-sm text-[#4b5563]">
+                      <p className="truncate text-[16px] font-semibold">{event.summary?.trim() || 'Evento'}</p>
+                      <p className="text-[14px] text-[var(--oui-texto-2)]">
                         <span className="sr-only">{d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}, </span>
                         {timeLabel || 'Dia todo'}
                       </p>
                     </div>
-                    <ChevronRight className="h-5 w-5 shrink-0 text-[#6b7280]" aria-hidden />
+                    <ChevronRight className="h-5 w-5 shrink-0 text-[#aeaeb2]" aria-hidden />
                   </Link>
                 </li>
               );

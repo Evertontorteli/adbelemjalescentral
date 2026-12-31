@@ -219,7 +219,7 @@ html {
 /* Typebot: sobe o globo no mobile para ficar acima da barra de botões (barra não é alterada) */
 @media (max-width: 1023px) {
   typebot-bubble {
-    bottom: 88px !important;
+    bottom: calc(104px + env(safe-area-inset-bottom)) !important;
   }
 }
 
@@ -274,4 +274,145 @@ typebot-bubble::part(button) {
   .aviso-paisagem {
     display: flex;
   }
+}
+
+/* ============================================================
+   Estilo One UI 9
+   Fundo cinza-claro, conteúdo em blocos bem arredondados,
+   listas agrupadas e barras com desfoque.
+   ============================================================ */
+:root {
+  --oui-fundo: #f3f3f6;
+  --oui-bloco: #ffffff;
+  --oui-texto: #1c1c1e;
+  --oui-texto-2: #5f6368;
+  --oui-divisor: #ececf0;
+  --oui-destaque: #0b6bdc; /* azul One UI (texto branco legível) */
+  --oui-destaque-escuro: #0959b8;
+  --oui-destaque-claro: #e3effd;
+  --oui-raio: 1.625rem; /* 26px */
+}
+
+@layer components {
+  /* Bloco de conteúdo (card) */
+  .oui-bloco {
+    background: var(--oui-bloco);
+    border-radius: var(--oui-raio);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 4px 16px rgba(17, 24, 39, 0.06);
+  }
+  /* Título pequeno acima de um bloco */
+  .oui-subtitulo {
+    padding: 0 1.25rem 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--oui-texto-2);
+  }
+  /* Linha de lista dentro de um bloco, com divisor recuado */
+  .oui-linha {
+    position: relative;
+    display: flex;
+    min-height: 4rem;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem;
+    color: var(--oui-texto);
+    transition: background-color 0.15s;
+  }
+  .oui-linha:active {
+    background: #f1f1f4;
+  }
+  .oui-linha + .oui-linha::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 1.25rem;
+    right: 1.25rem;
+    height: 1px;
+    background: var(--oui-divisor);
+  }
+  .oui-bloco > .oui-linha:first-child { border-top-left-radius: var(--oui-raio); border-top-right-radius: var(--oui-raio); }
+  .oui-bloco > .oui-linha:last-child { border-bottom-left-radius: var(--oui-raio); border-bottom-right-radius: var(--oui-raio); }
+  /* Item de lista que abre e fecha (divisor recuado, sem layout próprio) */
+  .oui-item { position: relative; }
+  .oui-item + .oui-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 1.25rem;
+    right: 1.25rem;
+    height: 1px;
+    background: var(--oui-divisor);
+  }
+  /* Ícone redondo de linha */
+  .oui-icone {
+    display: flex;
+    height: 2.5rem;
+    width: 2.5rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: #f1f1f4;
+    color: var(--oui-destaque);
+  }
+  /* Botões em pílula */
+  .oui-botao {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition: background-color 0.15s, transform 0.15s;
+  }
+  .oui-botao:active { transform: scale(0.98); }
+  .oui-botao-principal { background: var(--oui-destaque); color: #fff; }
+  .oui-botao-principal:hover { background: var(--oui-destaque-escuro); }
+  .oui-botao-secundario { background: #e9e9ee; color: var(--oui-texto); }
+  .oui-botao-secundario:hover { background: #e1e1e7; }
+  /* Superfície com desfoque (barras) */
+  .oui-vidro {
+    background: rgba(243, 243, 246, 0.78);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+  .oui-vidro-claro {
+    background: rgba(255, 255, 255, 0.8);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    backdrop-filter: saturate(180%) blur(24px);
+  }
+}
+
+/* Espaço no fim das páginas para a barra inferior flutuante */
+.oui-pagina {
+  min-height: 100dvh;
+  background: var(--oui-fundo);
+  color: var(--oui-texto);
+  padding-bottom: calc(7.5rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  .oui-pagina { padding-bottom: 3rem; padding-top: 4.5rem; }
+}
+
+/* Folha que sobe de baixo (menu "Mais") */
+@keyframes oui-folha-sobe {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes oui-aparece {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.oui-folha { animation: oui-folha-sobe 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.oui-escurece { animation: oui-aparece 0.2s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .oui-folha, .oui-escurece { animation: none; }
+}
+
+/* Esconde o botão do chat enquanto a folha "Mais" está aberta */
+body.oui-folha-aberta typebot-bubble {
+  display: none !important;
 }

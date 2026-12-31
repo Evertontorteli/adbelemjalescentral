@@ -1,73 +1,64 @@
 import { Link } from 'react-router-dom';
-import { HandHeart, Heart, History, Users, MapPin, Instagram, Facebook } from 'lucide-react';
+import { HandHeart, Heart, History, Users, MapPin, Instagram, Facebook, ChevronRight } from 'lucide-react';
 import { Footer } from '../components/Footer.jsx';
-import { Apresentacao } from '../components/inicio/Apresentacao.jsx';
+import { CabecalhoGrande } from '../components/ui/CabecalhoGrande.jsx';
+import { IconeColorido } from '../components/ui/IconeColorido.jsx';
 import { ProximosEventos } from '../components/inicio/ProximosEventos.jsx';
 import { Pastor } from '../components/Pastor.jsx';
 import { ENDERECO, MAPS_URL, ORACAO_URL, INSTAGRAM_URL, FACEBOOK_URL } from '../config/contato.js';
 
 const ATALHOS = [
-  { label: 'Pedido de oração', href: ORACAO_URL, Icon: HandHeart, externo: true },
-  { label: 'Fazer uma doação', to: '/doacao', Icon: Heart },
-  { label: 'Nossa história', to: '/igreja', Icon: History },
-  { label: 'Departamentos', to: '/departamentos', Icon: Users },
+  { label: 'Pedido de oração', href: ORACAO_URL, Icon: HandHeart, cor: 'roxo', externo: true },
+  { label: 'Fazer uma doação', to: '/doacao', Icon: Heart, cor: 'rosa' },
+  { label: 'Nossa história', to: '/igreja', Icon: History, cor: 'laranja' },
+  { label: 'Departa\u00admentos', to: '/departamentos', Icon: Users, cor: 'azul' },
 ];
 
 const ATALHO_CLASS =
-  'flex w-[6.25rem] shrink-0 snap-start flex-col items-center gap-2 rounded-2xl border border-[#e5e7eb]/80 bg-white px-1 py-3 text-center text-[#374151] shadow-[0_6px_20px_rgba(17,24,39,0.10)] transition-colors hover:bg-gray-50 active:bg-gray-100 md:w-auto md:flex-1';
+  'flex min-w-0 flex-col items-center gap-2 rounded-2xl px-0 py-2 text-center text-[var(--oui-texto)] transition-colors active:bg-[#f1f1f4]';
 
-/** Faixa de atalhos que desliza para o lado no celular; no computador cabem todos lado a lado. */
+/** Atalhos em um bloco só, quatro lado a lado (cabem em qualquer celular, sem deslizar). */
 function Atalhos() {
   return (
-    <nav
-      aria-label="Atalhos"
-      className="sem-barra-rolagem -mb-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pt-1 pb-4 md:overflow-visible"
-    >
-      {ATALHOS.map(({ label, to, href, Icon, externo }) => {
+    <nav aria-label="Atalhos" className="oui-bloco mx-4 grid grid-cols-4 p-2">
+      {ATALHOS.map(({ label, to, href, Icon, cor, externo }) => {
         const conteudo = (
           <>
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f3f4f6]" aria-hidden>
-              <Icon className="h-5 w-5" />
-            </span>
-            <span className="text-xs font-semibold leading-tight">{label}</span>
+            <IconeColorido Icon={Icon} cor={cor} tamanho="grande" />
+            <span className="w-full text-[12px] font-medium leading-tight [hyphens:manual]">{label}</span>
           </>
         );
         return externo ? (
-          <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={ATALHO_CLASS}>
+          <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={ATALHO_CLASS} aria-label={label.replace('\u00ad', '')}>
             {conteudo}
           </a>
         ) : (
-          <Link key={label} to={to} className={ATALHO_CLASS}>
+          <Link key={label} to={to} className={ATALHO_CLASS} aria-label={label.replace('\u00ad', '')}>
             {conteudo}
           </Link>
         );
       })}
-      {/* Espaço no fim da faixa: o padding direito some em listas com rolagem horizontal */}
-      <span className="w-px shrink-0 md:hidden" aria-hidden />
     </nav>
   );
 }
 
 function OndeEstamos() {
   return (
-    <section aria-labelledby="onde-estamos" className="px-4">
-      <h2 id="onde-estamos" className="mb-3 text-lg font-semibold text-[#374151]">
-        Onde estamos
-      </h2>
-      <div className="rounded-2xl border border-[#e5e7eb]/80 bg-white p-4 shadow-[0_6px_20px_rgba(17,24,39,0.10)]">
-        <p className="text-base font-bold text-[#374151]">Templo Central</p>
-        <address className="mt-1 not-italic text-sm leading-relaxed text-[#4b5563]">
-          {ENDERECO.rua} – {ENDERECO.bairro}
-          <br />
-          {ENDERECO.cidade} · {ENDERECO.referencia}
-        </address>
-        <a
-          href={MAPS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#374151] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#4b5563]"
-        >
-          <MapPin className="h-4 w-4" aria-hidden />
+    <section aria-labelledby="onde-estamos">
+      <h2 id="onde-estamos" className="oui-subtitulo px-9">Onde estamos</h2>
+      <div className="oui-bloco mx-4 p-5">
+        <div className="flex items-start gap-4">
+          <IconeColorido Icon={MapPin} cor="verde" />
+          <div className="min-w-0">
+            <p className="text-[16px] font-semibold">Templo Central</p>
+            <address className="mt-0.5 not-italic text-[14px] leading-relaxed text-[var(--oui-texto-2)]">
+              {ENDERECO.rua} – {ENDERECO.bairro}
+              <br />
+              {ENDERECO.cidade} · {ENDERECO.referencia}
+            </address>
+          </div>
+        </div>
+        <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="oui-botao oui-botao-principal mt-4 w-full">
           Como chegar
         </a>
       </div>
@@ -76,21 +67,19 @@ function OndeEstamos() {
 }
 
 function RedesSociais() {
-  const linkClass =
-    'flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-[#6b7280]/30 bg-white px-4 text-sm font-medium text-[#374151] transition-colors hover:bg-gray-50';
   return (
-    <section aria-labelledby="redes-sociais" className="px-4">
-      <h2 id="redes-sociais" className="mb-3 text-lg font-semibold text-[#374151]">
-        Siga a igreja
-      </h2>
-      <div className="flex gap-3">
-        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
-          <Instagram className="h-5 w-5" aria-hidden />
-          Instagram
+    <section aria-labelledby="redes-sociais">
+      <h2 id="redes-sociais" className="oui-subtitulo px-9">Siga a igreja</h2>
+      <div className="oui-bloco mx-4 overflow-hidden">
+        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="oui-linha">
+          <IconeColorido Icon={Instagram} cor="rosa" />
+          <span className="flex-1 text-[16px] font-medium">Instagram</span>
+          <ChevronRight className="h-5 w-5 text-[#aeaeb2]" aria-hidden />
         </a>
-        <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
-          <Facebook className="h-5 w-5" aria-hidden />
-          Facebook
+        <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="oui-linha">
+          <IconeColorido Icon={Facebook} cor="azul" />
+          <span className="flex-1 text-[16px] font-medium">Facebook</span>
+          <ChevronRight className="h-5 w-5 text-[#aeaeb2]" aria-hidden />
         </a>
       </div>
     </section>
@@ -99,9 +88,13 @@ function RedesSociais() {
 
 export function Inicio() {
   return (
-    <div className="bg-white pb-[calc(7rem+env(safe-area-inset-bottom))] lg:pb-0">
-      <Apresentacao />
-      <div className="mx-auto flex max-w-3xl flex-col gap-8 pt-5 pb-10 lg:pt-0">
+    <div className="oui-pagina">
+      <CabecalhoGrande
+        titulo="AD Belém Jales"
+        subtitulo="Lugar de cura e recomeços"
+        icone={<img src="/static/LogoBleia.svg" alt="" className="size-14 object-contain" />}
+      />
+      <div className="mx-auto flex max-w-3xl flex-col gap-7 pb-8">
         <Atalhos />
         <ProximosEventos />
         <Pastor />

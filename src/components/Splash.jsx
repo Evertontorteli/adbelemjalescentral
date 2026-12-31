@@ -46,7 +46,7 @@ export function Splash() {
       style={{
         zIndex: 2147483647,
         transitionDuration: `${SAIDA_MS}ms`,
-        background: 'linear-gradient(to bottom, #f3f4f6 0%, #ffffff 100%)',
+        background: 'var(--oui-fundo)',
       }}
     >
       <img
@@ -77,10 +77,10 @@ export function Splash() {
           <path d={svgPaths.pf2e6e00} fill="#374151" />
         </g>
       </svg>
-      <p className="splash-texto mt-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#374151]">
+      <p className="splash-texto mt-3 text-sm font-semibold uppercase tracking-[0.2em] text-[var(--oui-texto)]">
         Lugar de cura e recomeços
       </p>
-      <p className="splash-texto mt-2 max-w-xs text-sm text-[#4b5563]">
+      <p className="splash-texto mt-2 max-w-xs text-sm text-[var(--oui-texto-2)]">
         Uma igreja de portas abertas para sua família.
       </p>
       <style>{`

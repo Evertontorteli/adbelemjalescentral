@@ -10,6 +10,8 @@ function WhatsAppIcon({ className }) {
   );
 }
 import { GOOGLE_CALENDAR_API_KEY as API_KEY, GOOGLE_CALENDAR_ID as CALENDAR_ID } from '../config/calendar.js';
+import { CabecalhoGrande } from '../components/ui/CabecalhoGrande.jsx';
+import { IconeColorido } from '../components/ui/IconeColorido.jsx';
 import { useNotificacoes } from '../utils/push.js';
 import { ConviteNotificacoes } from '../components/eventos/ConviteNotificacoes.jsx';
 import { getEventImageUrl, formatTimeRange, isSameDay } from '../utils/eventos.js';
@@ -108,7 +110,7 @@ const BADGE_COLORS = [
 ];
 
 function getBadgeColorForCity(city) {
-  if (!city) return 'bg-[#e5e7eb] text-[#374151]';
+  if (!city) return 'bg-[#e5e7eb] text-[var(--oui-texto)]';
   let hash = 0;
   const str = String(city).toLowerCase();
   for (let i = 0; i < str.length; i++) hash = ((hash << 5) - hash) + str.charCodeAt(i) | 0;
@@ -191,8 +193,8 @@ function ShareButton({ event, compact = false }) {
       onClick={() => shareOnWhatsApp(event)}
       className={
         compact
-          ? 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#6b7280]/30 bg-white text-[#374151] transition-colors hover:bg-gray-50 active:bg-gray-100'
-          : 'inline-flex min-h-11 items-center gap-2 rounded-full border border-[#6b7280]/30 bg-white px-4 text-sm font-medium text-[#374151] transition-colors hover:bg-gray-50 active:bg-gray-100'
+          ? 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e4f6eb] text-[#0f7a3d] transition-colors hover:bg-[#d3efdd] active:bg-[#d3efdd]'
+          : 'inline-flex min-h-11 items-center gap-2 rounded-full bg-[#e9e9ee] px-4 text-sm font-medium text-[var(--oui-texto)] transition-colors hover:bg-[#e1e1e7] active:bg-gray-100'
       }
       aria-label={`Enviar ${event.summary?.trim() || 'evento'} no WhatsApp`}
     >
@@ -209,7 +211,7 @@ function MapsLink({ location }) {
       href={getMapsUrl(location)}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[#374151] underline decoration-[#6b7280]/50 underline-offset-2 hover:decoration-[#374151]"
+      className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--oui-destaque)]"
     >
       <MapPin className="h-4 w-4 shrink-0" aria-hidden />
       Como chegar
@@ -221,7 +223,7 @@ function EventImage({ imageUrl, className, fallback = null }) {
   const [imgError, setImgError] = useState(false);
   if (!imageUrl || imgError) return fallback;
   return (
-    <div className={`overflow-hidden bg-[#f3f4f6] ${className}`}>
+    <div className={`overflow-hidden bg-[#f1f1f4] ${className}`}>
       <img
         src={imageUrl}
         alt=""
@@ -235,12 +237,12 @@ function EventImage({ imageUrl, className, fallback = null }) {
   );
 }
 
-const CARD_CLASS = 'flex scroll-mt-6 flex-col overflow-hidden rounded-2xl border border-[#e5e7eb]/80 bg-white shadow-[0_6px_20px_rgba(17,24,39,0.10)]';
+const CARD_CLASS = 'oui-bloco flex scroll-mt-20 flex-col overflow-hidden';
 
 /** Rodapé igual em todos os cartões: "Como chegar" à esquerda, WhatsApp à direita. */
 function CardFooter({ event }) {
   return (
-    <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#e5e7eb] px-4 py-1.5">
+    <div className="mt-auto flex items-center justify-between gap-3 border-t border-[var(--oui-divisor)] px-4 py-1.5">
       {event.location ? <MapsLink location={event.location} /> : <span />}
       <ShareButton event={event} compact />
     </div>
@@ -267,8 +269,8 @@ function SpecialEventCard({ event, today }) {
       <EventImage imageUrl={getEventImageUrl(event)} className="aspect-[16/9] w-full" />
       <div className="flex gap-4 p-4">
         <div
-          className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl ${
-            isToday ? 'bg-[#374151] text-white' : 'bg-[#f3f4f6] text-[#374151]'
+          className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-[1.1rem] ${
+            isToday ? 'bg-[var(--oui-destaque)] text-white' : 'bg-[#f1f1f4] text-[var(--oui-texto)]'
           }`}
           aria-hidden
         >
@@ -283,10 +285,10 @@ function SpecialEventCard({ event, today }) {
               {city}
             </span>
           )}
-          <h3 className="text-lg font-bold leading-snug text-[#374151]">{event.summary?.trim() || 'Sem título'}</h3>
-          <p className="mt-1 text-sm text-[#4b5563]">
+          <h3 className="text-[17px] font-semibold leading-snug text-[var(--oui-texto)]">{event.summary?.trim() || 'Sem título'}</h3>
+          <p className="mt-1 text-sm text-[var(--oui-texto-2)]">
             {isMultiDay && <>{dateRangeLabel.charAt(0).toUpperCase() + dateRangeLabel.slice(1)}{timeLabel && ' · '}</>}
-            {timeLabel ? <span className="font-semibold text-[#374151]">{timeLabel}</span> : !isMultiDay && 'Dia todo'}
+            {timeLabel ? <span className="font-semibold text-[var(--oui-texto)]">{timeLabel}</span> : !isMultiDay && 'Dia todo'}
           </p>
         </div>
       </div>
@@ -312,19 +314,19 @@ function WeeklySeriesCard({ group, today }) {
       <div className="flex gap-4 p-4">
         <EventImage
           imageUrl={imageUrl}
-          className="h-14 w-14 shrink-0 rounded-xl"
+          className="h-14 w-14 shrink-0 rounded-[1.1rem]"
           fallback={
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#f3f4f6] text-[#374151]" aria-hidden>
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.1rem] bg-[#f1f1f4] text-[var(--oui-texto)]" aria-hidden>
               <Repeat className="h-6 w-6" />
             </div>
           }
         />
         <div className="min-w-0 flex-1">
-          <h3 className="text-lg font-bold leading-snug text-[#374151]">{first.summary?.trim() || 'Sem título'}</h3>
-          <p className="mt-0.5 text-sm text-[#4b5563]">
+          <h3 className="text-[17px] font-semibold leading-snug text-[var(--oui-texto)]">{first.summary?.trim() || 'Sem título'}</h3>
+          <p className="mt-0.5 text-sm text-[var(--oui-texto-2)]">
             {weekdayLabel && <span>{weekdayLabel}</span>}
             {weekdayLabel && timeLabel && ' · '}
-            {timeLabel && <span className="font-semibold text-[#374151]">{timeLabel}</span>}
+            {timeLabel && <span className="font-semibold text-[var(--oui-texto)]">{timeLabel}</span>}
           </p>
           <ul className="mt-2 flex flex-wrap gap-2" aria-label="Datas">
             {group.map((event) => {
@@ -337,7 +339,7 @@ function WeeklySeriesCard({ group, today }) {
                   key={event.id}
                   data-event-id={event.id || undefined}
                   className={`scroll-mt-6 rounded-full px-3 py-1.5 text-sm font-semibold ${
-                    isToday ? 'bg-[#374151] text-white' : 'bg-[#f3f4f6] text-[#374151]'
+                    isToday ? 'bg-[var(--oui-destaque)] text-white' : 'bg-[#f1f1f4] text-[var(--oui-texto)]'
                   }`}
                 >
                   {isToday ? 'Hoje' : `${d.getDate()}/${String(d.getMonth() + 1).padStart(2, '0')}`}
@@ -353,46 +355,41 @@ function WeeklySeriesCard({ group, today }) {
   );
 }
 
-/** Controle fixo dos lembretes na página (ativar, desativar ou explicar por que não dá). */
+/** Controle fixo dos lembretes na página: chave liga/desliga, ou a explicação de por que não dá. */
 function LembretesEventos({ estado, ocupado, erro, ativar, desativar }) {
   if (estado === 'carregando' || estado === 'indisponivel') return null;
 
+  const ativo = estado === 'ativo';
+  const podeTrocar = ativo || estado === 'inativo';
   const texto = {
-    ativo: 'Lembretes ativados: aviso 1 hora antes de cada evento.',
+    ativo: 'Aviso no celular 1 hora antes de cada evento.',
     inativo: 'Receba um aviso no celular 1 hora antes de cada evento.',
     bloqueado: 'Notificações bloqueadas neste aparelho. Para receber, libere nas configurações do navegador.',
     'instalar-ios': 'No iPhone, instale o app (Compartilhar → Adicionar à Tela de Início) para receber avisos.',
   }[estado];
 
   return (
-    <div className="mb-6 flex items-center gap-3 rounded-2xl border border-[#e5e7eb]/80 bg-[#f9fafb] p-3">
-      {estado === 'ativo' ? (
-        <Bell className="h-5 w-5 shrink-0 text-[#374151]" aria-hidden />
-      ) : (
-        <BellOff className="h-5 w-5 shrink-0 text-[#6b7280]" aria-hidden />
-      )}
+    <div className="oui-bloco mb-7 flex items-center gap-4 px-5 py-4">
+      <IconeColorido Icon={ativo ? Bell : BellOff} cor={ativo ? 'azul' : 'cinza'} />
       <div className="min-w-0 flex-1">
-        <p className="text-sm text-[#374151]">{texto}</p>
+        <p id="lembretes-titulo" className="text-[16px] font-medium">Lembretes</p>
+        <p className="text-[13px] leading-snug text-[var(--oui-texto-2)]">{texto}</p>
         {erro && <p className="mt-1 text-sm text-amber-700" role="alert">{erro}</p>}
       </div>
-      {estado === 'ativo' && (
+      {podeTrocar && (
         <button
           type="button"
-          onClick={desativar}
+          role="switch"
+          aria-checked={ativo}
+          aria-labelledby="lembretes-titulo"
+          aria-busy={ocupado}
+          onClick={ativo ? desativar : ativar}
           disabled={ocupado}
-          className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-[#6b7280]/30 bg-white px-3 text-sm font-medium text-[#374151] transition-colors hover:bg-gray-50"
+          className="flex h-11 w-14 shrink-0 items-center justify-center disabled:opacity-60"
         >
-          {ocupado ? 'Desativando…' : 'Desativar'}
-        </button>
-      )}
-      {estado === 'inativo' && (
-        <button
-          type="button"
-          onClick={ativar}
-          disabled={ocupado}
-          className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[#374151] px-4 text-sm font-medium text-white transition-colors hover:bg-[#4b5563] disabled:opacity-70"
-        >
-          {ocupado ? 'Ativando…' : 'Ativar'}
+          <span className={`flex h-7 w-12 items-center rounded-full p-[3px] transition-colors ${ativo ? 'bg-[var(--oui-destaque)]' : 'bg-[#8e8e93]'}`}>
+            <span className={`h-[22px] w-[22px] rounded-full bg-white shadow transition-transform ${ativo ? 'translate-x-5' : ''}`} />
+          </span>
         </button>
       )}
     </div>
@@ -509,36 +506,28 @@ export default function Eventos() {
   const { weekly, special } = splitEvents(events);
 
   return (
-    <div className="min-h-screen bg-white pt-8 pb-[calc(8rem+env(safe-area-inset-bottom))] lg:pt-28 lg:pb-24">
+    <div className="oui-pagina">
+      <CabecalhoGrande titulo="Eventos" subtitulo="Confira a programação da igreja" largura="max-w-5xl" />
       <div className="max-w-5xl mx-auto px-4">
-        <header className="mb-5 text-center">
-          <h1 className="text-3xl md:text-4xl font-semibold text-[#374151] tracking-tight">
-            Eventos
-          </h1>
-          <p className="mt-1 text-[#4b5563] text-sm md:text-base">
-            Confira a programação da igreja
-          </p>
-        </header>
-
-        <nav aria-label="Escolher mês" className="mb-6 flex flex-col items-center gap-1">
-          <div className="flex w-full max-w-sm items-center justify-between rounded-full border border-[#e5e7eb] bg-white p-1 shadow-sm">
+        <nav aria-label="Escolher mês" className="mb-4 flex flex-col items-center gap-1">
+          <div className="flex w-full items-center sm:max-w-sm justify-between oui-bloco p-1">
             <button
               type="button"
               onClick={() => goToMonth(-1)}
               disabled={!canGoPrev}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#374151] transition-colors hover:bg-gray-100 active:bg-gray-200 disabled:opacity-30"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--oui-texto)] transition-colors hover:bg-gray-100 active:bg-gray-200 disabled:opacity-30"
               aria-label="Mês anterior"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
-            <p className="text-base font-semibold text-[#374151]" aria-live="polite">
+            <p className="text-base font-semibold text-[var(--oui-texto)]" aria-live="polite">
               {MONTHS[month]} {year}
             </p>
             <button
               type="button"
               onClick={() => goToMonth(1)}
               disabled={!canGoNext}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#374151] transition-colors hover:bg-gray-100 active:bg-gray-200 disabled:opacity-30"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--oui-texto)] transition-colors hover:bg-gray-100 active:bg-gray-200 disabled:opacity-30"
               aria-label="Próximo mês"
             >
               <ChevronRight className="h-5 w-5" />
@@ -548,7 +537,7 @@ export default function Eventos() {
             <button
               type="button"
               onClick={goToToday}
-              className="min-h-11 px-3 text-sm font-medium text-[#374151] underline underline-offset-2"
+              className="min-h-11 px-3 text-sm font-semibold text-[var(--oui-destaque)]"
             >
               Voltar para o mês atual
             </button>
@@ -559,27 +548,27 @@ export default function Eventos() {
 
         {loading && (
           <div className="flex flex-col items-center justify-center gap-3 py-12">
-            <Loader2 className="h-8 w-8 animate-spin text-[#6b7280]" aria-hidden />
-            <p className="text-sm text-[#374151]">Carregando eventos...</p>
+            <Loader2 className="h-8 w-8 animate-spin text-[var(--oui-texto-2)]" aria-hidden />
+            <p className="text-sm text-[var(--oui-texto)]">Carregando eventos...</p>
           </div>
         )}
 
         {error && (
-          <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-800 mb-6">
+          <div className="flex items-center gap-2 rounded-[1.1rem] border border-amber-200 bg-amber-50 p-4 text-amber-800 mb-6">
             <AlertCircle className="h-5 w-5 shrink-0" />
             <p className="text-sm">{error}</p>
           </div>
         )}
 
         {!loading && !error && events.length === 0 && (
-          <p className="text-center text-[#374151] py-12">
+          <p className="text-center text-[var(--oui-texto)] py-12">
             Nenhum evento encontrado para {MONTHS[month]} de {year}.
           </p>
         )}
 
         {!loading && special.length > 0 && (
           <section aria-labelledby="eventos-especiais" className="mb-10">
-            <h2 id="eventos-especiais" className="mb-3 text-lg font-semibold text-[#374151]">
+            <h2 id="eventos-especiais" className="oui-subtitulo">
               Eventos especiais
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-6">
@@ -592,7 +581,7 @@ export default function Eventos() {
 
         {!loading && weekly.length > 0 && (
           <section aria-labelledby="programacao-semanal">
-            <h2 id="programacao-semanal" className="mb-3 text-lg font-semibold text-[#374151]">
+            <h2 id="programacao-semanal" className="oui-subtitulo">
               Programação semanal
             </h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 md:gap-4">

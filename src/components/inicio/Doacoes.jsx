@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { IconeColorido } from '../ui/IconeColorido.jsx';
 import { Copy, Check, Building2, ChevronDown } from 'lucide-react';
 
 const QRCODE_PIX_SRC = '/static/qrcode_pix.png';
@@ -14,7 +15,7 @@ const BANCO_CODIGO = '341';
 const BANCO_AGENCIA = '0614';
 const BANCO_CONTA = '27620-2';
 
-const CARD_CLASS = 'rounded-2xl border border-[#e5e7eb]/80 bg-white shadow-[0_6px_20px_rgba(17,24,39,0.10)]';
+const CARD_CLASS = 'oui-bloco';
 
 async function copiarTexto(texto) {
   try {
@@ -45,9 +46,9 @@ function BotaoCopiar({ texto, rotulo, variante = 'secundario', className = '' })
   };
 
   const estilos = {
-    primario: 'w-full min-h-12 justify-center rounded-full bg-[#374151] px-5 text-base font-semibold text-white hover:bg-[#4b5563]',
-    secundario: 'w-full min-h-11 justify-center rounded-full border border-[#6b7280]/30 bg-white px-5 text-sm font-medium text-[#374151] hover:bg-gray-50',
-    icone: 'h-11 w-11 shrink-0 justify-center rounded-full text-[#374151] hover:bg-gray-100',
+    primario: 'w-full min-h-12 justify-center rounded-full bg-[var(--oui-destaque)] px-5 text-base font-semibold text-white hover:bg-[var(--oui-destaque-escuro)]',
+    secundario: 'w-full min-h-11 justify-center rounded-full bg-[#e9e9ee] px-5 text-sm font-medium text-[var(--oui-texto)] hover:bg-[#e1e1e7]',
+    icone: 'h-11 w-11 shrink-0 justify-center rounded-full text-[var(--oui-texto)] hover:bg-gray-100',
   };
 
   const Icone = estado === 'copiado' ? Check : Copy;
@@ -73,28 +74,28 @@ function CartaoPix() {
   return (
     <section aria-labelledby="titulo-pix" className={`${CARD_CLASS} p-5`}>
       <div className="text-center">
-        <h2 id="titulo-pix" className="text-lg font-bold text-[#374151]">PIX</h2>
-        <p className="text-sm text-[#4b5563]">Recebedor: {PIX_RECEBEDOR}</p>
-        <p className="text-sm text-[#4b5563]">Chave CNPJ: <span className="font-semibold text-[#374151]">{PIX_KEY_CNPJ}</span></p>
+        <h2 id="titulo-pix" className="text-lg font-bold text-[var(--oui-texto)]">PIX</h2>
+        <p className="text-sm text-[var(--oui-texto-2)]">Recebedor: {PIX_RECEBEDOR}</p>
+        <p className="text-sm text-[var(--oui-texto-2)]">Chave CNPJ: <span className="font-semibold text-[var(--oui-texto)]">{PIX_KEY_CNPJ}</span></p>
       </div>
 
       <div className="mt-4 flex flex-col items-center">
         {qrErro ? (
-          <p className="py-6 text-sm text-[#4b5563]">QR Code indisponível. Use o código ou a chave abaixo.</p>
+          <p className="py-6 text-sm text-[var(--oui-texto-2)]">QR Code indisponível. Use o código ou a chave abaixo.</p>
         ) : (
           <img
             src={QRCODE_PIX_SRC}
             alt="QR Code do PIX da AD Belém Jales"
-            className="h-56 w-56 rounded-xl border border-[#e5e7eb] bg-white object-contain p-2"
+            className="h-56 w-56 rounded-[1.25rem] border border-[var(--oui-divisor)] bg-white object-contain p-2"
             onError={() => setQrErro(true)}
           />
         )}
-        <p className="mt-2 text-xs text-[#6b7280]">Escaneie com a câmera do app do banco</p>
+        <p className="mt-2 text-xs text-[var(--oui-texto-2)]">Escaneie com a câmera do app do banco</p>
       </div>
 
-      <div className="mt-5 flex flex-col gap-3 border-t border-[#e5e7eb] pt-5">
+      <div className="mt-5 flex flex-col gap-3 border-t border-[var(--oui-divisor)] pt-5">
         <BotaoCopiar texto={PIX_COPIA_E_COLA} rotulo="Copiar código PIX" variante="primario" />
-        <p className="text-center text-xs leading-relaxed text-[#4b5563]">
+        <p className="text-center text-xs leading-relaxed text-[var(--oui-texto-2)]">
           Ou no app do banco, escolha <strong>PIX Copia e Cola</strong>, cole o código e digite o valor.
         </p>
         <BotaoCopiar texto={PIX_KEY_CNPJ.replace(/\D/g, '')} rotulo="Copiar chave CNPJ" />
@@ -107,8 +108,8 @@ function LinhaDado({ rotulo, valor }) {
   return (
     <div className="flex items-center justify-between gap-3 py-1">
       <div>
-        <dt className="text-xs uppercase tracking-wider text-[#6b7280]">{rotulo}</dt>
-        <dd className="text-lg font-semibold text-[#374151]">{valor}</dd>
+        <dt className="text-xs uppercase tracking-wider text-[var(--oui-texto-2)]">{rotulo}</dt>
+        <dd className="text-lg font-semibold text-[var(--oui-texto)]">{valor}</dd>
       </div>
       <BotaoCopiar texto={valor} rotulo={`Copiar ${rotulo.toLowerCase()}`} variante="icone" />
     </div>
@@ -127,18 +128,18 @@ function CartaoBanco() {
           onClick={() => setAberto((v) => !v)}
           aria-expanded={aberto}
           aria-controls="dados-banco"
-          className="flex min-h-14 w-full items-center gap-3 text-left text-[#374151]"
+          className="flex min-h-16 w-full items-center gap-4 text-left text-[var(--oui-texto)]"
         >
-          <Building2 className="h-5 w-5 shrink-0 text-[#6b7280]" aria-hidden />
+          <IconeColorido Icon={Building2} cor="laranja" />
           <span className="flex-1">
             <span className="block text-base font-semibold">Transferência bancária</span>
-            <span className="block text-sm font-normal text-[#4b5563]">Banco {BANCO_NOME} ({BANCO_CODIGO})</span>
+            <span className="block text-sm font-normal text-[var(--oui-texto-2)]">Banco {BANCO_NOME} ({BANCO_CODIGO})</span>
           </span>
           <ChevronDown className={`h-5 w-5 shrink-0 transition-transform ${aberto ? 'rotate-180' : ''}`} aria-hidden />
         </button>
       </h2>
       <div id="dados-banco" hidden={!aberto} className="pb-4">
-        <dl className="divide-y divide-[#e5e7eb] border-t border-[#e5e7eb]">
+        <dl className="divide-y divide-[var(--oui-divisor)] border-t border-[var(--oui-divisor)]">
           <LinhaDado rotulo="Agência" valor={BANCO_AGENCIA} />
           <LinhaDado rotulo="Conta" valor={BANCO_CONTA} />
         </dl>
@@ -155,22 +156,17 @@ function CartaoBanco() {
 export function Doacoes() {
   return (
     <div id="doacoes" className="mx-auto max-w-4xl px-4">
-      <header className="mb-6 text-center">
-        <h1 className="text-3xl font-semibold tracking-tight text-[#374151] md:text-4xl">Doação</h1>
-        <p className="mt-1 text-sm text-[#4b5563] md:text-base">Contribua com a obra de Deus</p>
-      </header>
-
-      <div className="mx-auto flex max-w-md flex-col gap-4">
+      <div className="mx-auto flex max-w-lg flex-col gap-4">
         <CartaoPix />
         <CartaoBanco />
       </div>
 
       <figure className="mx-auto mt-8 max-w-2xl px-2 text-center">
-        <blockquote className="text-sm italic leading-relaxed text-[#4b5563] md:text-base">
+        <blockquote className="text-sm italic leading-relaxed text-[var(--oui-texto-2)] md:text-base">
           “Trazei todos os dízimos à casa do tesouro, para que haja mantimento na minha casa, e depois fazei prova
           de mim nisto, diz o Senhor dos Exércitos.”
         </blockquote>
-        <figcaption className="mt-2 text-sm font-semibold text-[#374151]">Malaquias 3:10</figcaption>
+        <figcaption className="mt-2 text-sm font-semibold text-[var(--oui-texto)]">Malaquias 3:10</figcaption>
       </figure>
     </div>
   );

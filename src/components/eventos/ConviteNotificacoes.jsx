@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Bell, Share, X } from 'lucide-react';
+import { IconeColorido } from '../ui/IconeColorido.jsx';
 
 const CHAVE_DISPENSADO = 'convite-notificacoes-dispensado-em';
 const VOLTA_A_PERGUNTAR_DIAS = 7;
@@ -62,31 +63,29 @@ export function ConviteNotificacoes({ estado, ocupado, ativar }) {
     <div
       role="dialog"
       aria-labelledby="convite-notificacoes-titulo"
-      className="fixed inset-x-4 z-40 mx-auto max-w-md rounded-2xl border border-[#e5e7eb] bg-white p-4 shadow-[0_12px_32px_rgba(17,24,39,0.18)] bottom-[calc(9.5rem+env(safe-area-inset-bottom))] lg:bottom-6"
+      className="fixed inset-x-4 z-40 mx-auto max-w-md rounded-[1.625rem] bg-white p-5 shadow-[0_12px_32px_rgba(17,24,39,0.18)] bottom-[calc(10.5rem+env(safe-area-inset-bottom))] lg:bottom-6"
     >
       {sucesso ? (
-        <p className="flex items-center gap-3 text-sm font-semibold text-[#374151]" role="status">
+        <p className="flex items-center gap-3 text-sm font-semibold text-[var(--oui-texto)]" role="status">
           <Bell className="h-5 w-5 shrink-0" aria-hidden />
           Pronto! Você vai receber um aviso 1 hora antes de cada evento.
         </p>
       ) : (
         <>
           <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f3f4f6] text-[#374151]" aria-hidden>
-              <Bell className="h-5 w-5" />
-            </span>
+            <IconeColorido Icon={Bell} cor="azul" />
             <div className="min-w-0 flex-1">
-              <p id="convite-notificacoes-titulo" className="text-base font-bold text-[#374151]">
+              <p id="convite-notificacoes-titulo" className="text-base font-bold text-[var(--oui-texto)]">
                 Receber aviso dos eventos?
               </p>
               {estado === 'instalar-ios' ? (
-                <p className="mt-1 text-sm leading-relaxed text-[#4b5563]">
+                <p className="mt-1 text-sm leading-relaxed text-[var(--oui-texto-2)]">
                   No iPhone, os avisos funcionam com o app instalado: toque em{' '}
                   <Share className="inline h-4 w-4 align-text-bottom" aria-label="Compartilhar" /> e depois em{' '}
                   <strong>Adicionar à Tela de Início</strong>. Abra o app e ative por lá.
                 </p>
               ) : (
-                <p className="mt-1 text-sm leading-relaxed text-[#4b5563]">
+                <p className="mt-1 text-sm leading-relaxed text-[var(--oui-texto-2)]">
                   A gente avisa no seu celular 1 hora antes de cada culto e evento.
                 </p>
               )}
@@ -94,7 +93,7 @@ export function ConviteNotificacoes({ estado, ocupado, ativar }) {
             <button
               type="button"
               onClick={fechar}
-              className="-mr-2 -mt-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#6b7280] hover:bg-gray-100"
+              className="-mr-2 -mt-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--oui-texto-2)] hover:bg-gray-100"
               aria-label="Fechar"
             >
               <X className="h-5 w-5" />
@@ -104,7 +103,7 @@ export function ConviteNotificacoes({ estado, ocupado, ativar }) {
             <button
               type="button"
               onClick={fechar}
-              className="mt-3 flex min-h-11 w-full items-center justify-center rounded-full border border-[#6b7280]/30 bg-white text-sm font-medium text-[#374151] hover:bg-gray-50"
+              className="mt-3 flex min-h-11 w-full items-center justify-center rounded-full bg-[#e9e9ee] text-sm font-medium text-[var(--oui-texto)] hover:bg-[#e1e1e7]"
             >
               Entendi
             </button>
@@ -113,7 +112,7 @@ export function ConviteNotificacoes({ estado, ocupado, ativar }) {
               <button
                 type="button"
                 onClick={fechar}
-                className="flex min-h-11 flex-1 items-center justify-center rounded-full border border-[#6b7280]/30 bg-white text-sm font-medium text-[#374151] hover:bg-gray-50"
+                className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-[#e9e9ee] text-sm font-medium text-[var(--oui-texto)] hover:bg-[#e1e1e7]"
               >
                 Agora não
               </button>
@@ -121,7 +120,7 @@ export function ConviteNotificacoes({ estado, ocupado, ativar }) {
                 type="button"
                 onClick={aoAtivar}
                 disabled={ocupado}
-                className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-[#374151] text-sm font-semibold text-white hover:bg-[#4b5563] disabled:opacity-70"
+                className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-[var(--oui-destaque)] text-sm font-semibold text-white hover:bg-[var(--oui-destaque-escuro)] disabled:opacity-70"
               >
                 {ocupado ? 'Ativando…' : 'Ativar'}
               </button>
