@@ -186,36 +186,34 @@ function getWeekdayLabel(group) {
   return `${isWeekend ? 'Todo' : 'Toda'} ${weekday}`;
 }
 
-function ShareButton({ event, compact = false }) {
-  return (
-    <button
-      type="button"
-      onClick={() => shareOnWhatsApp(event)}
-      className={
-        compact
-          ? 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e4f6eb] text-[#0f7a3d] transition-colors hover:bg-[#d3efdd] active:bg-[#d3efdd]'
-          : 'inline-flex min-h-11 items-center gap-2 rounded-full bg-[#e9e9ee] px-4 text-sm font-medium text-[var(--oui-texto)] transition-colors hover:bg-[#e1e1e7] active:bg-gray-100'
-      }
-      aria-label={`Enviar ${event.summary?.trim() || 'evento'} no WhatsApp`}
-    >
-      <WhatsAppIcon className={compact ? 'h-5 w-5' : 'h-4 w-4'} />
-      {!compact && 'Enviar no WhatsApp'}
-    </button>
-  );
-}
+const ACAO_CLASS =
+  'inline-flex min-h-11 flex-auto items-center justify-center gap-1.5 rounded-full px-3 text-sm font-semibold transition-colors';
 
-function MapsLink({ location }) {
-  if (!location) return null;
+/** Ações iguais em todos os cartões: pílulas coloridas lado a lado, como nos widgets do One UI. */
+function AcoesEvento({ event }) {
   return (
-    <a
-      href={getMapsUrl(location)}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--oui-destaque)]"
-    >
-      <MapPin className="h-4 w-4 shrink-0" aria-hidden />
-      Como chegar
-    </a>
+    <div className="mt-auto flex gap-2 px-5 pb-5">
+      {event.location && (
+        <a
+          href={getMapsUrl(event.location)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${ACAO_CLASS} bg-[var(--oui-destaque-claro)] text-[var(--oui-destaque-escuro)] hover:bg-[#d3e5fb] active:bg-[#d3e5fb]`}
+        >
+          <MapPin className="h-4 w-4 shrink-0" aria-hidden />
+          Como chegar
+        </a>
+      )}
+      <button
+        type="button"
+        onClick={() => shareOnWhatsApp(event)}
+        className={`${ACAO_CLASS} bg-[#e4f6eb] text-[#0d6b35] hover:bg-[#d3efdd] active:bg-[#d3efdd]`}
+        aria-label={`Enviar ${event.summary?.trim() || 'evento'} no WhatsApp`}
+      >
+        <WhatsAppIcon className="h-4 w-4 shrink-0" />
+        Enviar
+      </button>
+    </div>
   );
 }
 
@@ -239,16 +237,6 @@ function EventImage({ imageUrl, className, fallback = null }) {
 
 const CARD_CLASS = 'oui-bloco flex scroll-mt-24 flex-col overflow-hidden';
 
-/** Rodapé igual em todos os cartões: "Como chegar" à esquerda, WhatsApp à direita. */
-function CardFooter({ event }) {
-  return (
-    <div className="mt-auto flex items-center justify-between gap-3 border-t border-[var(--oui-divisor)] px-4 py-1.5">
-      {event.location ? <MapsLink location={event.location} /> : <span />}
-      <ShareButton event={event} compact />
-    </div>
-  );
-}
-
 /** Evento que aparece uma vez no mês: cartão em destaque com a data em evidência. */
 function SpecialEventCard({ event, today }) {
   const start = event.start?.dateTime || event.start?.date;
@@ -267,7 +255,7 @@ function SpecialEventCard({ event, today }) {
       className={CARD_CLASS}
     >
       <EventImage imageUrl={getEventImageUrl(event)} className="aspect-[16/9] w-full" />
-      <div className="flex gap-4 p-4">
+      <div className="flex gap-4 p-5">
         <div
           className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-[1.1rem] ${
             isToday ? 'bg-[var(--oui-destaque)] text-white' : 'bg-[#f1f1f4] text-[var(--oui-texto)]'
@@ -292,7 +280,7 @@ function SpecialEventCard({ event, today }) {
           </p>
         </div>
       </div>
-      <CardFooter event={event} />
+      <AcoesEvento event={event} />
     </article>
   );
 }
@@ -306,51 +294,55 @@ function WeeklySeriesCard({ group, today }) {
   const timeLabels = new Set(group.map((e) => formatTimeRange(e.start?.dateTime || e.start?.date, e.end?.dateTime || e.end?.date, !!e.start?.date)));
   const sameTime = timeLabels.size === 1;
   const timeLabel = sameTime ? formatTimeRange(start, end, isAllDay) : '';
+  const [inicio, fim] = timeLabel ? timeLabel.split(/\s[-–]\s/) : [];
   const weekdayLabel = getWeekdayLabel(group);
   const imageUrl = group.map(getEventImageUrl).find(Boolean);
 
   return (
     <article className={CARD_CLASS}>
-      <div className="flex gap-4 p-4">
+      <div className="flex items-center gap-4 px-5 pt-5">
         <EventImage
           imageUrl={imageUrl}
           className="h-14 w-14 shrink-0 rounded-[1.1rem]"
-          fallback={
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.1rem] bg-[#f1f1f4] text-[var(--oui-texto)]" aria-hidden>
-              <Repeat className="h-6 w-6" />
-            </div>
-          }
+          fallback={<IconeColorido Icon={Repeat} cor="azul" tamanho="grande" />}
         />
         <div className="min-w-0 flex-1">
-          <h3 className="text-base font-semibold leading-snug text-[var(--oui-texto)]">{first.summary?.trim() || 'Sem título'}</h3>
-          <p className="mt-0.5 text-sm text-[var(--oui-texto-2)]">
-            {weekdayLabel && <span>{weekdayLabel}</span>}
-            {weekdayLabel && timeLabel && ' · '}
-            {timeLabel && <span className="font-semibold text-[var(--oui-texto)]">{timeLabel}</span>}
-          </p>
-          <ul className="mt-2 flex flex-wrap gap-2" aria-label="Datas">
-            {group.map((event) => {
-              const s = event.start?.dateTime || event.start?.date;
-              const isToday = isSameDay(s, today);
-              const d = new Date(s);
-              const chipTime = sameTime ? '' : formatTimeRange(s, null, !!event.start?.date);
-              return (
-                <li
-                  key={event.id}
-                  data-event-id={event.id || undefined}
-                  className={`scroll-mt-24 rounded-full px-3 py-1.5 text-sm font-semibold ${
-                    isToday ? 'bg-[var(--oui-destaque)] text-white' : 'bg-[#f1f1f4] text-[var(--oui-texto)]'
-                  }`}
-                >
-                  {isToday ? 'Hoje' : `${d.getDate()}/${String(d.getMonth() + 1).padStart(2, '0')}`}
-                  {chipTime && <span className="font-normal"> · {chipTime}</span>}
-                </li>
-              );
-            })}
-          </ul>
+          <h3 className="text-base font-semibold leading-snug">{first.summary?.trim() || 'Sem título'}</h3>
+          {weekdayLabel && <p className="text-sm text-[var(--oui-texto-2)]">{weekdayLabel}</p>}
         </div>
       </div>
-      <CardFooter event={first} />
+
+      {inicio && (
+        <p className="flex items-baseline gap-2 px-5 pt-4">
+          <span className="text-2xl font-semibold leading-none tracking-tight">{inicio}</span>
+          {fim && <span className="text-sm text-[var(--oui-texto-2)]">até {fim}</span>}
+        </p>
+      )}
+
+      <ul className={`gap-2 px-5 pb-5 pt-4 ${sameTime ? 'grid grid-cols-5' : 'flex flex-wrap'}`} aria-label="Datas">
+        {group.map((event) => {
+          const s = event.start?.dateTime || event.start?.date;
+          const isToday = isSameDay(s, today);
+          const d = new Date(s);
+          const chipTime = sameTime ? '' : formatTimeRange(s, null, !!event.start?.date);
+          return (
+            <li
+              key={event.id}
+              data-event-id={event.id || undefined}
+              className={`flex h-[3.25rem] scroll-mt-24 flex-col items-center justify-center rounded-2xl ${sameTime ? '' : 'min-w-[3.25rem] px-2'} ${
+                isToday ? 'bg-[var(--oui-destaque)] text-white' : 'bg-[#f1f1f4]'
+              }`}
+            >
+              <span className="text-lg font-semibold leading-none">{d.getDate()}</span>
+              <span className={`mt-1 text-xs font-medium leading-none ${isToday ? '' : 'text-[var(--oui-texto-2)]'}`}>
+                {isToday ? 'Hoje' : d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}
+                {chipTime && ` · ${chipTime}`}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <AcoesEvento event={first} />
     </article>
   );
 }
