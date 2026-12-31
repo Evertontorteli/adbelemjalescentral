@@ -78,15 +78,15 @@ export function TemaDoAno() {
           <h2 id="tema-do-ano" className="mt-1 text-2xl font-semibold leading-tight tracking-tight">
             {TEMA.titulo}
           </h2>
-          <p className="mt-2 text-sm font-medium">{TEMA.referencia}</p>
+          <p className="mt-2 text-xs font-semibold">{TEMA.referencia}</p>
         </div>
       </div>
       <div className="p-5">
         <h3 className="text-xs font-semibold text-[var(--oui-destaque-escuro)]">
           Versículo do dia{versiculo.ocasiao && ` · ${versiculo.ocasiao}`}
         </h3>
-        <blockquote className="mt-1.5 text-pretty text-base leading-relaxed">“{versiculo.texto}”</blockquote>
-        <p className="mt-1.5 text-sm font-semibold text-[var(--oui-texto-2)]">{versiculo.referencia}</p>
+        <blockquote className="mt-1 text-pretty text-sm font-medium leading-relaxed">“{versiculo.texto}”</blockquote>
+        <p className="mt-1 text-xs font-semibold text-[var(--oui-texto-2)]">{versiculo.referencia}</p>
       </div>
       <button
         type="button"
