@@ -87,7 +87,7 @@ export function Navigation() {
               <img src="/static/LogoBleia.svg" alt="" className="size-10 object-contain" />
               <span className="flex flex-col">
                 <span className="text-base font-semibold leading-tight text-[var(--oui-texto)]">AD Belém Jales</span>
-                <span className="text-sm leading-tight text-[var(--oui-texto-2)]">Sob o cuidado de Deus</span>
+                <span className="mt-0.5 text-xs leading-tight text-[var(--oui-texto-2)]">Sob o cuidado de Deus</span>
               </span>
             </Link>
             <div className="flex items-center gap-1 rounded-full bg-white/70 p-1 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
