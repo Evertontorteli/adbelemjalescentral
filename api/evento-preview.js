@@ -7,6 +7,7 @@
 // Sempre usar o domínio do site (adbelemjales.com). Não usar VERCEL_URL para evitar
 // que o redirect no celular leve para xxx.vercel.app em vez do domínio próprio.
 const SITE_ORIGIN = process.env.SITE_ORIGIN || process.env.VITE_SITE_ORIGIN || 'https://adbelemjales.com';
+const IMAGEM_PADRAO = 'https://www.adbelemjales.com/static/compartilhar.jpg';
 
 function isImageAttachment(att) {
   if (att.mimeType?.startsWith('image/')) return true;
@@ -113,7 +114,7 @@ module.exports = async function handler(req, res) {
       buildPreviewHtml({
         title: 'AD Belém Jales – Eventos',
         description: 'Confira a programação da igreja.',
-        imageUrl: '',
+        imageUrl: IMAGEM_PADRAO,
         canonicalUrl: SITE_ORIGIN + '/eventos',
       })
     );
@@ -131,7 +132,7 @@ module.exports = async function handler(req, res) {
         buildPreviewHtml({
           title: 'AD Belém Jales – Eventos',
           description: 'Confira a programação da igreja.',
-          imageUrl: '',
+          imageUrl: IMAGEM_PADRAO,
           canonicalUrl: SITE_ORIGIN + '/eventos',
         })
       );
@@ -153,7 +154,7 @@ module.exports = async function handler(req, res) {
       buildPreviewHtml({
         title,
         description: metaDescription,
-        imageUrl: imageUrl || `${SITE_ORIGIN}/static/logo-og.png`,
+        imageUrl: imageUrl || IMAGEM_PADRAO,
         canonicalUrl,
       })
     );
@@ -163,7 +164,7 @@ module.exports = async function handler(req, res) {
       buildPreviewHtml({
         title: 'AD Belém Jales – Eventos',
         description: 'Confira a programação da igreja.',
-        imageUrl: '',
+        imageUrl: IMAGEM_PADRAO,
         canonicalUrl: SITE_ORIGIN + '/eventos',
       })
     );
