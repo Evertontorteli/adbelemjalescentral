@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Loader2, AlertCircle, Bell, BellOff, ChevronLeft, ChevronRight, MapPin, Repeat } from 'lucide-react';
+import { Loader2, AlertCircle, Bell, BellOff, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 
 function WhatsAppIcon({ className }) {
   return (
@@ -158,32 +158,16 @@ function getTitleKey(event) {
 }
 
 /**
- * Separa os eventos do mês em programação semanal (repetições no Google Calendar
- * ou mesmo nome mais de uma vez no mês) e eventos especiais (aparecem uma vez só).
+ * Eventos especiais: os que aparecem uma vez só no mês. Os cultos semanais (repetições no
+ * Google Calendar ou mesmo nome mais de uma vez no mês) não são listados nesta página.
  */
-function splitEvents(events) {
-  const groups = new Map();
+function filtrarEspeciais(events) {
+  const porNome = new Map();
   for (const event of events) {
     const key = getTitleKey(event) || event.id;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(event);
+    porNome.set(key, (porNome.get(key) || 0) + 1);
   }
-  const weekly = [];
-  const special = [];
-  for (const group of groups.values()) {
-    if (group.length > 1 || group[0].recurringEventId) weekly.push(group);
-    else special.push(group[0]);
-  }
-  return { weekly, special };
-}
-
-function getWeekdayLabel(group) {
-  const weekdays = new Set(group.map((e) => new Date(e.start?.dateTime || e.start?.date).getDay()));
-  if (weekdays.size !== 1) return null;
-  const sample = new Date(group[0].start?.dateTime || group[0].start?.date);
-  const weekday = sample.toLocaleDateString('pt-BR', { weekday: 'long' });
-  const isWeekend = sample.getDay() === 0 || sample.getDay() === 6;
-  return `${isWeekend ? 'Todo' : 'Toda'} ${weekday}`;
+  return events.filter((e) => !e.recurringEventId && porNome.get(getTitleKey(e) || e.id) === 1);
 }
 
 const ACAO_CLASS =
@@ -289,66 +273,6 @@ function SpecialEventCard({ event, today }) {
         )}
       </div>
       <AcoesEvento event={event} />
-    </article>
-  );
-}
-
-/** Culto que se repete no mês: um cartão só, com as datas em chips. */
-function WeeklySeriesCard({ group, today }) {
-  const first = group[0];
-  const start = first.start?.dateTime || first.start?.date;
-  const end = first.end?.dateTime || first.end?.date;
-  const isAllDay = !!first.start?.date;
-  const timeLabels = new Set(group.map((e) => formatTimeRange(e.start?.dateTime || e.start?.date, e.end?.dateTime || e.end?.date, !!e.start?.date)));
-  const sameTime = timeLabels.size === 1;
-  const timeLabel = sameTime ? formatTimeRange(start, end, isAllDay) : '';
-  const weekdayLabel = getWeekdayLabel(group);
-  const imageUrl = group.map(getEventImageUrl).find(Boolean);
-
-  return (
-    <article className={CARD_CLASS}>
-      <div className="flex items-center gap-4 px-5 pt-5">
-        <EventImage
-          imageUrl={imageUrl}
-          className="h-14 w-14 shrink-0 rounded-[1.1rem]"
-          fallback={<IconeColorido Icon={Repeat} cor="azul" tamanho="grande" />}
-        />
-        <div className="min-w-0 flex-1">
-          <h3 className="text-base font-semibold leading-snug">{first.summary?.trim() || 'Sem título'}</h3>
-          {weekdayLabel && <p className="text-sm text-[var(--oui-texto-2)]">{weekdayLabel}</p>}
-        </div>
-      </div>
-
-      {timeLabel && (
-        <div className="px-5 pt-4">
-          <Horario timeLabel={timeLabel} />
-        </div>
-      )}
-
-      <ul className={`gap-2 px-5 pb-5 pt-4 ${sameTime ? 'grid grid-cols-5' : 'flex flex-wrap'}`} aria-label="Datas">
-        {group.map((event) => {
-          const s = event.start?.dateTime || event.start?.date;
-          const isToday = isSameDay(s, today);
-          const d = new Date(s);
-          const chipTime = sameTime ? '' : formatTimeRange(s, null, !!event.start?.date);
-          return (
-            <li
-              key={event.id}
-              data-event-id={event.id || undefined}
-              className={`flex h-[3.25rem] scroll-mt-24 flex-col items-center justify-center rounded-2xl ${sameTime ? '' : 'min-w-[3.25rem] px-2'} ${
-                isToday ? 'bg-[var(--oui-destaque)] text-white' : 'bg-[#f1f1f4]'
-              }`}
-            >
-              <span className="text-lg font-semibold leading-none">{d.getDate()}</span>
-              <span className={`mt-1 text-xs font-medium leading-none ${isToday ? '' : 'text-[var(--oui-texto-2)]'}`}>
-                {isToday ? 'Hoje' : d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}
-                {chipTime && ` · ${chipTime}`}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
-      <AcoesEvento event={first} />
     </article>
   );
 }
@@ -501,7 +425,11 @@ export default function Eventos() {
     setYear(now.getFullYear());
   };
 
-  const { weekly, special } = splitEvents(events);
+  const special = filtrarEspeciais(events);
+  // Links do Início, dos lembretes e do WhatsApp podem apontar para um culto semanal: mostra só ele
+  const cultoDoLink = eventIdFromUrl
+    ? events.find((e) => e.id === eventIdFromUrl && !special.includes(e))
+    : undefined;
 
   return (
     <div className="oui-pagina">
@@ -558,10 +486,21 @@ export default function Eventos() {
           </div>
         )}
 
-        {!loading && !error && events.length === 0 && (
+        {!loading && !error && special.length === 0 && !cultoDoLink && (
           <p className="text-center text-[var(--oui-texto)] py-12">
-            Nenhum evento encontrado para {MONTHS[month]} de {year}.
+            Nenhum evento especial em {MONTHS[month].toLowerCase()} de {year}.
           </p>
+        )}
+
+        {!loading && cultoDoLink && (
+          <section aria-labelledby="evento-selecionado" className="mb-8">
+            <h2 id="evento-selecionado" className="oui-subtitulo">
+              Evento selecionado
+            </h2>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-6">
+              <SpecialEventCard event={cultoDoLink} today={now} />
+            </div>
+          </section>
         )}
 
         {!loading && special.length > 0 && (
@@ -572,19 +511,6 @@ export default function Eventos() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-6">
               {special.map((event) => (
                 <SpecialEventCard key={event.id} event={event} today={now} />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {!loading && weekly.length > 0 && (
-          <section aria-labelledby="programacao-semanal">
-            <h2 id="programacao-semanal" className="oui-subtitulo">
-              Programação semanal
-            </h2>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 md:gap-4">
-              {weekly.map((group) => (
-                <WeeklySeriesCard key={group[0].id} group={group} today={now} />
               ))}
             </div>
           </section>
