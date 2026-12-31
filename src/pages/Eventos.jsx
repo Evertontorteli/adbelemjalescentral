@@ -15,6 +15,7 @@ import { IconeColorido } from '../components/ui/IconeColorido.jsx';
 import { useNotificacoes } from '../utils/push.js';
 import { ConviteNotificacoes } from '../components/eventos/ConviteNotificacoes.jsx';
 import { CapaEvento } from '../components/eventos/CapaEvento.jsx';
+import { EventImage } from '../components/eventos/EventImage.jsx';
 import { getEventImageUrl, formatTimeRange, isSameDay } from '../utils/eventos.js';
 
 function formatEventDateLong(dateStr) {
@@ -198,24 +199,6 @@ function AcoesEvento({ event }) {
         <WhatsAppIcon className="h-4 w-4 shrink-0" />
         Enviar
       </button>
-    </div>
-  );
-}
-
-function EventImage({ imageUrl, className, fallback = null }) {
-  const [imgError, setImgError] = useState(false);
-  if (!imageUrl || imgError) return fallback;
-  return (
-    <div className={`overflow-hidden bg-[#f1f1f4] ${className}`}>
-      <img
-        src={imageUrl}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        className="h-full w-full object-cover"
-        referrerPolicy="no-referrer"
-        onError={() => setImgError(true)}
-      />
     </div>
   );
 }

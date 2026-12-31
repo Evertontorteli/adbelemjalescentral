@@ -28,8 +28,11 @@ function escolherTema(nome) {
   return TEMAS.find((t) => t.palavras.test(texto)) || TEMA_PADRAO;
 }
 
-/** Capa desenhada em código (não baixa nada). A semente muda a composição entre eventos do mesmo tema. */
-export function CapaEvento({ nome, semente = '', className = '' }) {
+/**
+ * Capa desenhada em código (não baixa nada). A semente muda a composição entre eventos do mesmo tema.
+ * `compacta`: miniatura para listas, só com o desenho no centro.
+ */
+export function CapaEvento({ nome, semente = '', compacta = false, className = '' }) {
   const { Icon, cores } = escolherTema(nome);
   const n = [...semente].reduce((soma, c) => (soma * 31 + c.charCodeAt(0)) >>> 0, 7);
   const lado = n % 2 ? 'left' : 'right';
@@ -41,12 +44,18 @@ export function CapaEvento({ nome, semente = '', className = '' }) {
       style={{ background: `linear-gradient(${115 + (n % 5) * 15}deg, ${cores[0]}, ${cores[1]})` }}
       aria-hidden
     >
-      <span className="absolute h-[130%] aspect-square rounded-full bg-white/10" style={{ [lado]: '-18%', top: '-45%' }} />
-      <span className="absolute h-[80%] aspect-square rounded-full bg-white/10" style={{ [oposto]: '-8%', bottom: '-35%' }} />
-      <Icon className="absolute h-[95%] w-auto opacity-15" style={{ [oposto]: '4%', top: '-12%' }} strokeWidth={1.2} />
-      <span className="relative flex h-20 w-20 items-center justify-center rounded-[1.75rem] bg-white/25">
-        <Icon className="h-10 w-10" strokeWidth={2} />
-      </span>
+      {compacta ? (
+        <Icon className="h-7 w-7" strokeWidth={2} />
+      ) : (
+        <>
+          <span className="absolute h-[130%] aspect-square rounded-full bg-white/10" style={{ [lado]: '-18%', top: '-45%' }} />
+          <span className="absolute h-[80%] aspect-square rounded-full bg-white/10" style={{ [oposto]: '-8%', bottom: '-35%' }} />
+          <Icon className="absolute h-[95%] w-auto opacity-15" style={{ [oposto]: '4%', top: '-12%' }} strokeWidth={1.2} />
+          <span className="relative flex h-20 w-20 items-center justify-center rounded-[1.75rem] bg-white/25">
+            <Icon className="h-10 w-10" strokeWidth={2} />
+          </span>
+        </>
+      )}
     </div>
   );
 }

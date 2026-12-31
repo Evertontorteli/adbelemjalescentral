@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
-import { fetchMonthEvents, formatTimeRange, isSameDay } from '../../utils/eventos.js';
+import { CapaEvento } from '../eventos/CapaEvento.jsx';
+import { EventImage } from '../eventos/EventImage.jsx';
+import { fetchMonthEvents, formatTimeRange, getEventImageUrl, isSameDay } from '../../utils/eventos.js';
 
 const QUANTIDADE = 3;
 
@@ -61,7 +63,8 @@ export function ProximosEventos() {
           <ul aria-label="Carregando eventos">
             {Array.from({ length: QUANTIDADE }, (_, i) => (
               <li key={i} className="oui-linha">
-                <div className="h-14 w-14 shrink-0 animate-pulse rounded-xl bg-[#f3f4f6]" />
+                <div className="h-14 w-14 shrink-0 animate-pulse rounded-[1.1rem] bg-[#f3f4f6]" />
+                <div className="h-14 w-12 shrink-0 animate-pulse rounded-[1.1rem] bg-[#f3f4f6]" />
                 <div className="flex-1 space-y-2">
                   <div className="h-4 w-2/3 animate-pulse rounded bg-[#f3f4f6]" />
                   <div className="h-3 w-1/3 animate-pulse rounded bg-[#f3f4f6]" />
@@ -89,10 +92,17 @@ export function ProximosEventos() {
                 <li key={event.id} className="oui-linha p-0">
                   <Link
                     to={`/eventos?e=${encodeURIComponent(event.id)}&m=${d.getMonth()}&y=${d.getFullYear()}`}
-                    className="flex w-full items-center gap-4 px-5 py-3"
+                    className="flex w-full items-center gap-3 px-5 py-3"
                   >
+                    <EventImage
+                      imageUrl={getEventImageUrl(event)}
+                      className="h-14 w-14 shrink-0 rounded-[1.1rem]"
+                      fallback={
+                        <CapaEvento nome={event.summary} semente={event.id} compacta className="h-14 w-14 shrink-0 rounded-[1.1rem]" />
+                      }
+                    />
                     <div
-                      className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-[1.1rem] ${
+                      className={`flex h-14 w-12 shrink-0 flex-col items-center justify-center rounded-[1.1rem] ${
                         isToday ? 'bg-[var(--oui-destaque)] text-white' : 'bg-[#f1f1f4] text-[var(--oui-texto)]'
                       }`}
                       aria-hidden
@@ -103,13 +113,13 @@ export function ProximosEventos() {
                       <span className="mt-1 text-2xl font-bold leading-none">{d.getDate()}</span>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="line-clamp-2 text-base font-semibold leading-snug">{event.summary?.trim() || 'Evento'}</p>
+                      <p className="line-clamp-3 text-base font-semibold leading-snug">{event.summary?.trim() || 'Evento'}</p>
                       <p className="text-sm text-[var(--oui-texto-2)]">
                         <span className="sr-only">{d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}, </span>
                         {timeLabel || 'Dia todo'}
                       </p>
                     </div>
-                    <ChevronRight className="h-5 w-5 shrink-0 text-[#aeaeb2]" aria-hidden />
+                    <ChevronRight className="hidden h-5 w-5 shrink-0 sm:block text-[#aeaeb2]" aria-hidden />
                   </Link>
                 </li>
               );
