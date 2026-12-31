@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Loader2, AlertCircle, Bell, BellOff, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 
@@ -318,6 +318,8 @@ function LembretesEventos({ estado, ocupado, erro, ativar, desativar }) {
   );
 }
 
+const MESES_A_PROCURAR = 6;
+
 export default function Eventos() {
   const now = new Date();
   const [searchParams] = useSearchParams();
@@ -334,6 +336,9 @@ export default function Eventos() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const notificacoes = useNotificacoes();
+  // Ao abrir a página (sem link para um mês ou evento), pula os meses sem evento especial
+  const [procurando, setProcurando] = useState(() => !searchParams.has('m') && !searchParams.has('e'));
+  const mesesPulados = useRef(0);
 
   const fetchEvents = useCallback(async () => {
     setLoading(true);
@@ -396,6 +401,25 @@ export default function Eventos() {
     fetchEvents();
   }, [fetchEvents]);
 
+  useEffect(() => {
+    if (!procurando || loading) return;
+    const achou = filtrarEspeciais(events).length > 0;
+    if (!achou && !error && mesesPulados.current < MESES_A_PROCURAR) {
+      mesesPulados.current += 1;
+      const proximo = new Date(year, month + 1, 1);
+      setLoading(true);
+      setMonth(proximo.getMonth());
+      setYear(proximo.getFullYear());
+      return;
+    }
+    if (!achou) {
+      // Nada nos próximos meses: volta para o mês atual
+      setMonth(now.getMonth());
+      setYear(now.getFullYear());
+    }
+    setProcurando(false);
+  }, [procurando, loading, events]);
+
   const years = Array.from({ length: 5 }, (_, i) => now.getFullYear() - 2 + i);
   const eventIdFromUrl = searchParams.get('e');
 
@@ -415,12 +439,14 @@ export default function Eventos() {
   const isCurrentMonth = month === now.getMonth() && year === now.getFullYear();
 
   const goToMonth = (delta) => {
+    setProcurando(false);
     const next = new Date(year, month + delta, 1);
     setMonth(next.getMonth());
     setYear(next.getFullYear());
   };
 
   const goToToday = () => {
+    setProcurando(false);
     setMonth(now.getMonth());
     setYear(now.getFullYear());
   };
@@ -472,7 +498,7 @@ export default function Eventos() {
 
         <LembretesEventos {...notificacoes} />
 
-        {loading && (
+        {(loading || procurando) && (
           <div className="flex flex-col items-center justify-center gap-3 py-12">
             <Loader2 className="h-8 w-8 animate-spin text-[var(--oui-texto-2)]" aria-hidden />
             <p className="text-sm text-[var(--oui-texto)]">Carregando eventos...</p>
@@ -486,7 +512,7 @@ export default function Eventos() {
           </div>
         )}
 
-        {!loading && !error && special.length === 0 && !cultoDoLink && (
+        {!loading && !procurando && !error && special.length === 0 && !cultoDoLink && (
           <p className="text-center text-[var(--oui-texto)] py-12">
             Nenhum evento especial em {MONTHS[month].toLowerCase()} de {year}.
           </p>
