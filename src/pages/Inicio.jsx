@@ -91,7 +91,7 @@ export function Inicio() {
   return (
     <div className="oui-pagina">
       <CabecalhoApp tituloPrincipal />
-      <div className="mx-auto flex max-w-3xl flex-col gap-7 pb-8">
+      <div className="mx-auto flex max-w-3xl flex-col gap-7 pb-8 lg:pt-10">
         <TemaDoAno />
         <Atalhos />
         <ProximosEventos />
