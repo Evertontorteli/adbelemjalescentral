@@ -91,7 +91,7 @@ export function Inicio() {
     <div className="oui-pagina">
       <CabecalhoGrande
         titulo="AD Belém Jales"
-        subtitulo="Lugar de cura e recomeços"
+        subtitulo="Sob o cuidado de Deus"
         icone={<img src="/static/LogoBleia.svg" alt="" className="size-14 object-contain" />}
       />
       <div className="mx-auto flex max-w-3xl flex-col gap-7 pb-8">
