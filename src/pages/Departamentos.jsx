@@ -82,14 +82,14 @@ function Departamento({ dept, cor }) {
         >
           <IconeColorido Icon={dept.icon} cor={cor} />
           <span className="min-w-0 flex-1">
-            <span className="block text-[16px] font-medium leading-snug text-[var(--oui-texto)]">{dept.title}</span>
+            <span className="block text-base font-medium leading-snug text-[var(--oui-texto)]">{dept.title}</span>
             <span className="block text-sm text-[var(--oui-texto-2)]">{dept.resumo}</span>
           </span>
           <ChevronDown className={`h-5 w-5 shrink-0 text-[var(--oui-texto-2)] transition-transform ${aberto ? 'rotate-180' : ''}`} aria-hidden />
         </button>
       </h3>
       <div id={painelId} hidden={!aberto} className="px-5 pb-5">
-        <p className="text-[15px] leading-relaxed text-[var(--oui-texto)]">{dept.description}</p>
+        <p className="text-base leading-relaxed text-[var(--oui-texto)]">{dept.description}</p>
         <a
           href={whatsappSecretariaUrl(`Olá! Gostaria de saber como participar do departamento ${dept.title}.`)}
           target="_blank"
@@ -125,7 +125,7 @@ export default function Departamentos() {
         </div>
 
         <section aria-labelledby="fale-conosco" className={`mx-auto mt-10 max-w-md p-5 text-center ${CARD_CLASS}`}>
-          <h2 id="fale-conosco" className="text-lg font-bold text-[var(--oui-texto)]">Quer fazer parte de um ministério?</h2>
+          <h2 id="fale-conosco" className="text-lg font-semibold text-[var(--oui-texto)]">Quer fazer parte de um ministério?</h2>
           <p className="mt-1 text-sm text-[var(--oui-texto-2)]">Fale com a secretaria e descubra como servir e crescer em comunidade.</p>
           <a
             href={whatsappSecretariaUrl('Olá! Gostaria de saber como fazer parte de um ministério da igreja.')}

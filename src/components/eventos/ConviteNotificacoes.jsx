@@ -75,7 +75,7 @@ export function ConviteNotificacoes({ estado, ocupado, ativar }) {
           <div className="flex items-start gap-3">
             <IconeColorido Icon={Bell} cor="azul" />
             <div className="min-w-0 flex-1">
-              <p id="convite-notificacoes-titulo" className="text-base font-bold text-[var(--oui-texto)]">
+              <p id="convite-notificacoes-titulo" className="text-base font-semibold text-[var(--oui-texto)]">
                 Receber aviso dos eventos?
               </p>
               {estado === 'instalar-ios' ? (

@@ -28,19 +28,19 @@ export function Pastor() {
             className="h-16 w-16 shrink-0 rounded-full object-cover object-top bg-[#f1f1f4]"
           />
           <div className="min-w-0">
-            <p className="text-[16px] font-semibold">Pr. Claudio Oliveira</p>
+            <p className="text-base font-semibold">Pr. Claudio Oliveira</p>
             <a
               href={INSTAGRAM_PASTOR_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center text-[14px] text-[var(--oui-texto-2)]"
+              className="inline-flex min-h-11 items-center text-sm text-[var(--oui-texto-2)]"
             >
               @pc_oliveira1 no Instagram
             </a>
           </div>
         </div>
 
-        <div id="mensagem-pastor" className="mt-2 space-y-3 text-[15px] leading-relaxed">
+        <div id="mensagem-pastor" className="mt-2 space-y-3 text-base leading-relaxed">
           <p className={aberto ? '' : 'line-clamp-3'}>{PARAGRAFOS[0]}</p>
           {aberto && (
             <>

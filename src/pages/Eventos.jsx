@@ -274,7 +274,7 @@ function SpecialEventCard({ event, today }) {
           }`}
           aria-hidden
         >
-          <span className="text-[11px] font-semibold uppercase leading-none">
+          <span className="text-xs font-semibold uppercase leading-none">
             {isToday ? 'Hoje' : d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '')}
           </span>
           <span className="mt-1 text-2xl font-bold leading-none">{d.getDate()}</span>
@@ -285,7 +285,7 @@ function SpecialEventCard({ event, today }) {
               {city}
             </span>
           )}
-          <h3 className="text-[17px] font-semibold leading-snug text-[var(--oui-texto)]">{event.summary?.trim() || 'Sem título'}</h3>
+          <h3 className="text-base font-semibold leading-snug text-[var(--oui-texto)]">{event.summary?.trim() || 'Sem título'}</h3>
           <p className="mt-1 text-sm text-[var(--oui-texto-2)]">
             {isMultiDay && <>{dateRangeLabel.charAt(0).toUpperCase() + dateRangeLabel.slice(1)}{timeLabel && ' · '}</>}
             {timeLabel ? <span className="font-semibold text-[var(--oui-texto)]">{timeLabel}</span> : !isMultiDay && 'Dia todo'}
@@ -322,7 +322,7 @@ function WeeklySeriesCard({ group, today }) {
           }
         />
         <div className="min-w-0 flex-1">
-          <h3 className="text-[17px] font-semibold leading-snug text-[var(--oui-texto)]">{first.summary?.trim() || 'Sem título'}</h3>
+          <h3 className="text-base font-semibold leading-snug text-[var(--oui-texto)]">{first.summary?.trim() || 'Sem título'}</h3>
           <p className="mt-0.5 text-sm text-[var(--oui-texto-2)]">
             {weekdayLabel && <span>{weekdayLabel}</span>}
             {weekdayLabel && timeLabel && ' · '}
@@ -372,8 +372,8 @@ function LembretesEventos({ estado, ocupado, erro, ativar, desativar }) {
     <div className="oui-bloco mb-7 flex items-center gap-4 px-5 py-4">
       <IconeColorido Icon={ativo ? Bell : BellOff} cor={ativo ? 'azul' : 'cinza'} />
       <div className="min-w-0 flex-1">
-        <p id="lembretes-titulo" className="text-[16px] font-medium">Lembretes</p>
-        <p className="text-[13px] leading-snug text-[var(--oui-texto-2)]">{texto}</p>
+        <p id="lembretes-titulo" className="text-base font-medium">Lembretes</p>
+        <p className="text-sm leading-snug text-[var(--oui-texto-2)]">{texto}</p>
         {erro && <p className="mt-1 text-sm text-amber-700" role="alert">{erro}</p>}
       </div>
       {podeTrocar && (

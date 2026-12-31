@@ -74,7 +74,7 @@ function CartaoPix() {
   return (
     <section aria-labelledby="titulo-pix" className={`${CARD_CLASS} p-5`}>
       <div className="text-center">
-        <h2 id="titulo-pix" className="text-lg font-bold text-[var(--oui-texto)]">PIX</h2>
+        <h2 id="titulo-pix" className="text-lg font-semibold text-[var(--oui-texto)]">PIX</h2>
         <p className="text-sm text-[var(--oui-texto-2)]">Recebedor: {PIX_RECEBEDOR}</p>
         <p className="text-sm text-[var(--oui-texto-2)]">Chave CNPJ: <span className="font-semibold text-[var(--oui-texto)]">{PIX_KEY_CNPJ}</span></p>
       </div>
@@ -90,12 +90,12 @@ function CartaoPix() {
             onError={() => setQrErro(true)}
           />
         )}
-        <p className="mt-2 text-xs text-[var(--oui-texto-2)]">Escaneie com a câmera do app do banco</p>
+        <p className="mt-2 text-center text-sm text-[var(--oui-texto-2)]">Escaneie com a câmera do app do banco</p>
       </div>
 
       <div className="mt-5 flex flex-col gap-3 border-t border-[var(--oui-divisor)] pt-5">
         <BotaoCopiar texto={PIX_COPIA_E_COLA} rotulo="Copiar código PIX" variante="primario" />
-        <p className="text-center text-xs leading-relaxed text-[var(--oui-texto-2)]">
+        <p className="text-center text-sm leading-relaxed text-[var(--oui-texto-2)]">
           Ou no app do banco, escolha <strong>PIX Copia e Cola</strong>, cole o código e digite o valor.
         </p>
         <BotaoCopiar texto={PIX_KEY_CNPJ.replace(/\D/g, '')} rotulo="Copiar chave CNPJ" />
@@ -108,7 +108,7 @@ function LinhaDado({ rotulo, valor }) {
   return (
     <div className="flex items-center justify-between gap-3 py-1">
       <div>
-        <dt className="text-xs uppercase tracking-wider text-[var(--oui-texto-2)]">{rotulo}</dt>
+        <dt className="text-sm text-[var(--oui-texto-2)]">{rotulo}</dt>
         <dd className="text-lg font-semibold text-[var(--oui-texto)]">{valor}</dd>
       </div>
       <BotaoCopiar texto={valor} rotulo={`Copiar ${rotulo.toLowerCase()}`} variante="icone" />

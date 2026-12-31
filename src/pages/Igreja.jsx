@@ -76,10 +76,10 @@ export default function Igreja() {
                 />
                 <section className="min-w-0 flex-1" aria-labelledby={`marco-${i}`}>
                   {item.marco !== item.titulo && (
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[var(--oui-destaque)]">{item.marco}</p>
+                    <p className="text-sm font-semibold text-[var(--oui-destaque)]">{item.marco}</p>
                   )}
-                  <h2 id={`marco-${i}`} className="text-[19px] font-semibold text-[var(--oui-texto)]">{item.titulo}</h2>
-                  <p className="mt-2 text-[15px] leading-relaxed text-[var(--oui-texto)] [text-wrap:pretty] md:text-base">{item.texto}</p>
+                  <h2 id={`marco-${i}`} className="text-lg font-semibold text-[var(--oui-texto)]">{item.titulo}</h2>
+                  <p className="mt-2 text-base leading-relaxed text-[var(--oui-texto)] [text-wrap:pretty] md:text-base">{item.texto}</p>
                 </section>
               </li>
             );
@@ -88,7 +88,7 @@ export default function Igreja() {
 
         <section aria-labelledby="venha-visitar" className={`mt-7 p-5 text-center ${CARD_CLASS}`}>
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--oui-texto-2)]">Lugar de cura e recomeços</p>
-          <h2 id="venha-visitar" className="mt-1 text-[19px] font-semibold text-[var(--oui-texto)]">Venha nos visitar</h2>
+          <h2 id="venha-visitar" className="mt-1 text-lg font-semibold text-[var(--oui-texto)]">Venha nos visitar</h2>
           <address className="mt-2 not-italic text-sm leading-relaxed text-[var(--oui-texto-2)]">
             Templo Central · {ENDERECO.rua} – {ENDERECO.bairro}
             <br />

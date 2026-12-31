@@ -45,7 +45,7 @@ function ItemBarra({ Icon, label, active, ...props }) {
       >
         <Icon className="h-[22px] w-[22px]" strokeWidth={active ? 2.3 : 1.9} aria-hidden />
       </span>
-      <span className={`text-[11px] leading-tight ${active ? 'font-semibold text-[var(--oui-destaque)]' : 'font-medium text-[#5f6368]'}`}>
+      <span className={`text-xs leading-tight ${active ? 'font-semibold text-[var(--oui-destaque)]' : 'font-medium text-[#5f6368]'}`}>
         {label}
       </span>
     </Comp>
@@ -89,7 +89,7 @@ export function Navigation() {
           <nav className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between px-6">
             <Link to="/" className="flex items-center gap-3 transition-opacity hover:opacity-80">
               <img src="/static/LogoBleia.svg" alt="" className="size-10 object-contain" />
-              <span className="text-[17px] font-semibold text-[#1c1c1e]">AD Belém Jales</span>
+              <span className="text-base font-semibold text-[#1c1c1e]">AD Belém Jales</span>
             </Link>
             <div className="flex items-center gap-1 rounded-full bg-white/70 p-1 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
               {menuItemsDesktop.map((item) => {
@@ -99,7 +99,7 @@ export function Navigation() {
                     key={item.to}
                     to={item.to}
                     aria-current={active ? 'page' : undefined}
-                    className={`rounded-full px-4 py-2 text-[15px] transition-colors ${
+                    className={`rounded-full px-4 py-2 text-base transition-colors ${
                       active ? 'bg-[var(--oui-destaque)] font-semibold text-white' : 'font-medium text-[#3c3c43] hover:bg-black/5'
                     }`}
                   >
@@ -148,14 +148,14 @@ export function Navigation() {
             style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
           >
             <div className="mx-auto mb-3 h-1 w-9 rounded-full bg-[#c7c7cc]" aria-hidden />
-            <h2 className="px-3 pb-3 text-[19px] font-semibold text-[var(--oui-texto)]">Mais</h2>
+            <h2 className="px-3 pb-3 text-lg font-semibold text-[var(--oui-texto)]">Mais</h2>
             <div className="oui-bloco overflow-hidden">
               {menuItemsMobileMais.map(({ to, label, descricao, Icon, cor }) => (
                 <Link key={to} to={to} className="oui-linha">
                   <IconeColorido Icon={Icon} cor={cor} />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[16px] font-medium">{label}</span>
-                    <span className="block text-[13px] text-[var(--oui-texto-2)]">{descricao}</span>
+                    <span className="block text-base font-medium">{label}</span>
+                    <span className="block text-sm text-[var(--oui-texto-2)]">{descricao}</span>
                   </span>
                   <ChevronRight className="h-5 w-5 text-[#aeaeb2]" aria-hidden />
                 </Link>

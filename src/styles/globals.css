@@ -2,7 +2,7 @@
 
 :root {
   --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
-  --font-size: 16px;
+  --font-size: 100%; /* respeita o tamanho de letra escolhido no navegador */
   --background: #ffffff;
   --foreground: #374151;
   --card: #ffffff;
@@ -280,6 +280,13 @@ typebot-bubble::part(button) {
    Estilo One UI 9
    Fundo cinza-claro, conteúdo em blocos bem arredondados,
    listas agrupadas e barras com desfoque.
+
+   Escala de texto (usar só estes tamanhos):
+   - text-[2rem]  32px  título da página
+   - text-lg      18px  título de seção
+   - text-base    16px  leitura, nome dos itens e botões
+   - text-sm      14px  informação de apoio
+   - text-xs      12px  rótulos curtos (menu, atalhos); mínimo do app
    ============================================================ */
 :root {
   --oui-fundo: #f3f3f6;
@@ -302,10 +309,11 @@ typebot-bubble::part(button) {
   }
   /* Título pequeno acima de um bloco */
   .oui-subtitulo {
-    padding: 0 1.25rem 0.5rem;
-    font-size: 0.8125rem;
+    padding: 0 1.25rem 0.625rem;
+    font-size: 1.125rem;
+    line-height: 1.4;
     font-weight: 600;
-    color: var(--oui-texto-2);
+    color: var(--oui-texto);
   }
   /* Linha de lista dentro de um bloco, com divisor recuado */
   .oui-linha {
@@ -364,7 +372,7 @@ typebot-bubble::part(button) {
     gap: 0.5rem;
     border-radius: 9999px;
     padding: 0 1.5rem;
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 600;
     transition: background-color 0.15s, transform 0.15s;
   }

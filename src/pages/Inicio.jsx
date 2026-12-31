@@ -25,7 +25,7 @@ function Atalhos() {
         const conteudo = (
           <>
             <IconeColorido Icon={Icon} cor={cor} tamanho="grande" />
-            <span className="w-full text-[12px] font-medium leading-tight [hyphens:manual]">{label}</span>
+            <span className="w-full text-xs font-medium leading-tight [hyphens:manual]">{label}</span>
           </>
         );
         return externo ? (
@@ -50,8 +50,8 @@ function OndeEstamos() {
         <div className="flex items-start gap-4">
           <IconeColorido Icon={MapPin} cor="verde" />
           <div className="min-w-0">
-            <p className="text-[16px] font-semibold">Templo Central</p>
-            <address className="mt-0.5 not-italic text-[14px] leading-relaxed text-[var(--oui-texto-2)]">
+            <p className="text-base font-semibold">Templo Central</p>
+            <address className="mt-0.5 not-italic text-sm leading-relaxed text-[var(--oui-texto-2)]">
               {ENDERECO.rua} – {ENDERECO.bairro}
               <br />
               {ENDERECO.cidade} · {ENDERECO.referencia}
@@ -73,12 +73,12 @@ function RedesSociais() {
       <div className="oui-bloco mx-4 overflow-hidden">
         <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="oui-linha">
           <IconeColorido Icon={Instagram} cor="rosa" />
-          <span className="flex-1 text-[16px] font-medium">Instagram</span>
+          <span className="flex-1 text-base font-medium">Instagram</span>
           <ChevronRight className="h-5 w-5 text-[#aeaeb2]" aria-hidden />
         </a>
         <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="oui-linha">
           <IconeColorido Icon={Facebook} cor="azul" />
-          <span className="flex-1 text-[16px] font-medium">Facebook</span>
+          <span className="flex-1 text-base font-medium">Facebook</span>
           <ChevronRight className="h-5 w-5 text-[#aeaeb2]" aria-hidden />
         </a>
       </div>

@@ -30,7 +30,7 @@ export function CabecalhoGrande({ titulo, subtitulo, icone = null, acao = null, 
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
         <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-5">
-          <p className="truncate text-[17px] font-semibold text-[var(--oui-texto)]">{titulo}</p>
+          <p className="truncate text-lg font-semibold text-[var(--oui-texto)]">{titulo}</p>
           {acao}
         </div>
       </div>
@@ -45,7 +45,7 @@ export function CabecalhoGrande({ titulo, subtitulo, icone = null, acao = null, 
             <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-[var(--oui-texto)] lg:text-[2.5rem]">
               {titulo}
             </h1>
-            {subtitulo && <p className="mt-1 text-[15px] text-[var(--oui-texto-2)]">{subtitulo}</p>}
+            {subtitulo && <p className="mt-1 text-base text-[var(--oui-texto-2)]">{subtitulo}</p>}
           </div>
           {acao && <div className="shrink-0">{acao}</div>}
         </div>

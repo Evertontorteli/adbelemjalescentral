@@ -51,7 +51,7 @@ export function ProximosEventos() {
         <h2 id="proximos-eventos" className="oui-subtitulo px-0">
           Próximos eventos
         </h2>
-        <Link to="/eventos" className="-mt-2 inline-flex min-h-11 items-center px-2 text-[14px] font-semibold text-[var(--oui-destaque)]">
+        <Link to="/eventos" className="-mt-2 inline-flex min-h-11 items-center px-2 text-sm font-semibold text-[var(--oui-destaque)]">
           Ver todos
         </Link>
       </div>
@@ -72,7 +72,7 @@ export function ProximosEventos() {
         )}
 
         {(error || (events && events.length === 0)) && (
-          <Link to="/eventos" className="oui-linha justify-between text-[15px]">
+          <Link to="/eventos" className="oui-linha justify-between text-base">
             {error ? 'Não foi possível carregar agora. Ver programação' : 'Nenhum evento nos próximos dias. Ver programação'}
             <ChevronRight className="h-5 w-5 shrink-0 text-[#aeaeb2]" aria-hidden />
           </Link>
@@ -97,14 +97,14 @@ export function ProximosEventos() {
                       }`}
                       aria-hidden
                     >
-                      <span className="text-[11px] font-semibold uppercase leading-none">
+                      <span className="text-xs font-semibold uppercase leading-none">
                         {isToday ? 'Hoje' : d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '')}
                       </span>
                       <span className="mt-1 text-2xl font-bold leading-none">{d.getDate()}</span>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[16px] font-semibold">{event.summary?.trim() || 'Evento'}</p>
-                      <p className="text-[14px] text-[var(--oui-texto-2)]">
+                      <p className="line-clamp-2 text-base font-semibold leading-snug">{event.summary?.trim() || 'Evento'}</p>
+                      <p className="text-sm text-[var(--oui-texto-2)]">
                         <span className="sr-only">{d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}, </span>
                         {timeLabel || 'Dia todo'}
                       </p>
