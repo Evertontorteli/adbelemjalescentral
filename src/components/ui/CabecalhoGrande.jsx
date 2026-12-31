@@ -39,13 +39,14 @@ export function CabecalhoGrande({ titulo, subtitulo, icone = null, acao = null, 
       <header
         className={`mx-auto ${largura} px-6 pb-6 pt-[calc(3.5rem+env(safe-area-inset-top))] lg:pt-12`}
       >
-        {icone && <div className="mb-4">{icone}</div>}
-        <div className="flex items-end justify-between gap-3">
-          <div className="min-w-0">
-            <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-[var(--oui-texto)] lg:text-[2.5rem]">
+        <div className={`flex gap-4 ${icone ? 'items-center' : 'items-end justify-between'}`}>
+          {icone && <div className="shrink-0">{icone}</div>}
+          <div className="min-w-0 flex-1">
+            {/* Com a logo ao lado, o título diminui um pouco em telas estreitas para caber em uma linha */}
+            <h1 className={`${icone ? 'text-[clamp(1.5rem,8vw,2rem)]' : 'text-[2rem]'} font-semibold leading-tight tracking-tight text-[var(--oui-texto)] lg:text-[2.5rem]`}>
               {titulo}
             </h1>
-            {subtitulo && <p className="mt-1 text-base text-[var(--oui-texto-2)]">{subtitulo}</p>}
+            {subtitulo && <p className={`${icone ? '' : 'mt-1'} text-base text-[var(--oui-texto-2)]`}>{subtitulo}</p>}
           </div>
           {acao && <div className="shrink-0">{acao}</div>}
         </div>
