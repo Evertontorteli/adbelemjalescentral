@@ -237,6 +237,17 @@ function EventImage({ imageUrl, className, fallback = null }) {
 
 const CARD_CLASS = 'oui-bloco flex scroll-mt-24 flex-col overflow-hidden';
 
+/** Horário em destaque: "20:00 até 21:30". */
+function Horario({ timeLabel }) {
+  const [inicio, fim] = timeLabel.split(/\s[-–]\s/);
+  return (
+    <p className="flex shrink-0 items-baseline gap-2">
+      <span className="text-2xl font-semibold leading-none tracking-tight">{inicio}</span>
+      {fim && <span className="text-sm text-[var(--oui-texto-2)]">até {fim}</span>}
+    </p>
+  );
+}
+
 /** Evento que aparece uma vez no mês: cartão em destaque com a data em evidência. */
 function SpecialEventCard({ event, today }) {
   const start = event.start?.dateTime || event.start?.date;
@@ -247,7 +258,6 @@ function SpecialEventCard({ event, today }) {
   const timeLabel = formatTimeRange(start, end, isAllDay);
   const dateRangeLabel = formatEventDateRangeLong(start, end, isAllDay);
   const isToday = isSameDay(start, today);
-  const isMultiDay = dateRangeLabel.includes(' a ');
 
   return (
     <article
@@ -255,10 +265,10 @@ function SpecialEventCard({ event, today }) {
       className={CARD_CLASS}
     >
       <EventImage imageUrl={getEventImageUrl(event)} className="aspect-[16/9] w-full" />
-      <div className="flex gap-4 p-5">
+      <div className="flex items-center gap-4 px-5 pt-5">
         <div
           className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-[1.1rem] ${
-            isToday ? 'bg-[var(--oui-destaque)] text-white' : 'bg-[#f1f1f4] text-[var(--oui-texto)]'
+            isToday ? 'bg-[var(--oui-destaque)] text-white' : 'bg-[#f1f1f4]'
           }`}
           aria-hidden
         >
@@ -268,17 +278,15 @@ function SpecialEventCard({ event, today }) {
           <span className="mt-1 text-2xl font-bold leading-none">{d.getDate()}</span>
         </div>
         <div className="min-w-0 flex-1">
-          {city && (
-            <span className={`mb-1.5 inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${getBadgeColorForCity(city)}`}>
-              {city}
-            </span>
-          )}
-          <h3 className="text-base font-semibold leading-snug text-[var(--oui-texto)]">{event.summary?.trim() || 'Sem título'}</h3>
-          <p className="mt-1 text-sm text-[var(--oui-texto-2)]">
-            {isMultiDay && <>{dateRangeLabel.charAt(0).toUpperCase() + dateRangeLabel.slice(1)}{timeLabel && ' · '}</>}
-            {timeLabel ? <span className="font-semibold text-[var(--oui-texto)]">{timeLabel}</span> : !isMultiDay && 'Dia todo'}
-          </p>
+          <h3 className="text-base font-semibold leading-snug">{event.summary?.trim() || 'Sem título'}</h3>
+          <p className="text-sm text-[var(--oui-texto-2)]">{dateRangeLabel.charAt(0).toUpperCase() + dateRangeLabel.slice(1)}</p>
         </div>
+      </div>
+      <div className="flex items-center justify-between gap-3 px-5 pb-5 pt-4">
+        <Horario timeLabel={timeLabel || 'Dia todo'} />
+        {city && (
+          <span className={`min-w-0 truncate rounded-full px-2.5 py-1 text-xs font-semibold ${getBadgeColorForCity(city)}`}>{city}</span>
+        )}
       </div>
       <AcoesEvento event={event} />
     </article>
@@ -294,7 +302,6 @@ function WeeklySeriesCard({ group, today }) {
   const timeLabels = new Set(group.map((e) => formatTimeRange(e.start?.dateTime || e.start?.date, e.end?.dateTime || e.end?.date, !!e.start?.date)));
   const sameTime = timeLabels.size === 1;
   const timeLabel = sameTime ? formatTimeRange(start, end, isAllDay) : '';
-  const [inicio, fim] = timeLabel ? timeLabel.split(/\s[-–]\s/) : [];
   const weekdayLabel = getWeekdayLabel(group);
   const imageUrl = group.map(getEventImageUrl).find(Boolean);
 
@@ -312,11 +319,10 @@ function WeeklySeriesCard({ group, today }) {
         </div>
       </div>
 
-      {inicio && (
-        <p className="flex items-baseline gap-2 px-5 pt-4">
-          <span className="text-2xl font-semibold leading-none tracking-tight">{inicio}</span>
-          {fim && <span className="text-sm text-[var(--oui-texto-2)]">até {fim}</span>}
-        </p>
+      {timeLabel && (
+        <div className="px-5 pt-4">
+          <Horario timeLabel={timeLabel} />
+        </div>
       )}
 
       <ul className={`gap-2 px-5 pb-5 pt-4 ${sameTime ? 'grid grid-cols-5' : 'flex flex-wrap'}`} aria-label="Datas">
