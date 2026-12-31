@@ -47,14 +47,14 @@ function OndeEstamos() {
     <section aria-labelledby="onde-estamos">
       <h2 id="onde-estamos" className="oui-subtitulo px-9">Onde estamos</h2>
       <div className="oui-bloco mx-4 p-5">
-        <div className="flex items-start gap-4">
-          <IconeColorido Icon={MapPin} cor="verde" />
+        <div className="flex items-center gap-3">
+          <IconeColorido Icon={MapPin} cor="verde" tamanho="grande" />
           <div className="min-w-0">
-            <p className="text-base font-semibold">Templo Central</p>
-            <address className="mt-0.5 not-italic text-sm leading-relaxed text-[var(--oui-texto-2)]">
-              {ENDERECO.rua} – {ENDERECO.bairro}
-              <br />
-              {ENDERECO.cidade} · {ENDERECO.referencia}
+            <p className="text-base font-semibold leading-snug">Templo Central</p>
+            <address className="mt-0.5 not-italic text-sm leading-normal text-[var(--oui-texto-2)]">
+              <span className="block">{ENDERECO.rua.replace(/^Avenida /, 'Av. ')}</span>
+              <span className="block">{ENDERECO.bairro} · {ENDERECO.cidade}</span>
+              <span className="block">{ENDERECO.referencia}</span>
             </address>
           </div>
         </div>
