@@ -1,7 +1,4 @@
-import { Link } from 'react-router-dom';
-import { MapPin, Users } from 'lucide-react';
 import { CabecalhoGrande } from '../components/ui/CabecalhoGrande.jsx';
-import { ENDERECO, MAPS_URL } from '../config/contato.js';
 
 const B = ({ children }) => <strong className="font-semibold text-[var(--oui-texto)]">{children}</strong>;
 
@@ -54,8 +51,6 @@ const LINHA_DO_TEMPO = [
   },
 ];
 
-const CARD_CLASS = 'oui-bloco';
-
 export default function Igreja() {
   return (
     <div className="oui-pagina">
@@ -85,34 +80,6 @@ export default function Igreja() {
             );
           })}
         </ol>
-
-        <section aria-labelledby="venha-visitar" className={`mt-7 p-5 text-center ${CARD_CLASS}`}>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--oui-texto-2)]">Lugar de cura e recomeços</p>
-          <h2 id="venha-visitar" className="mt-1 text-lg font-semibold text-[var(--oui-texto)]">Venha nos visitar</h2>
-          <address className="mt-2 not-italic text-sm leading-relaxed text-[var(--oui-texto-2)]">
-            Templo Central · {ENDERECO.rua} – {ENDERECO.bairro}
-            <br />
-            {ENDERECO.cidade} · {ENDERECO.referencia}
-          </address>
-          <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={MAPS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[var(--oui-destaque)] px-5 text-base font-semibold text-white transition-colors hover:bg-[var(--oui-destaque-escuro)]"
-            >
-              <MapPin className="h-5 w-5" aria-hidden />
-              Como chegar
-            </a>
-            <Link
-              to="/departamentos"
-              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#e9e9ee] px-5 text-base font-medium text-[var(--oui-texto)] transition-colors hover:bg-[#e1e1e7]"
-            >
-              <Users className="h-5 w-5" aria-hidden />
-              Departamentos
-            </Link>
-          </div>
-        </section>
       </div>
     </div>
   );
